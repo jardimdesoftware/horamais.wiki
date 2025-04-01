@@ -1,40 +1,61 @@
-# 👋 Bem-vindo à Wiki do projeto Horas Discentes
+👋 Olá, você está na Wiki do projeto **Horas Discentes**!
 
-Este espaço é dedicado à documentação do projeto **Horas Discentes**, desenvolvido como parte da disciplina de Engenharia de Software.
+Aqui você encontrará todos os documentos, decisões, sprints e materiais técnicos do nosso projeto. Esta wiki serve como central de referência para a equipe e também para facilitar o acompanhamento do progresso por parte da orientação.
 
-Aqui você encontrará:
-- 📅 Relatórios de Sprints
-- ✅ Tarefas realizadas e pendentes
-- 💡 Decisões do time
-- 📂 Organização técnica do projeto
+📅 Relatórios de Sprint:  
+
+Todo relatório semanal semanal estará disponível neste link: https://www.canva.com/design/DAGir3vZ230/eTaKF7XiAsNnvNPOt5jGkA/view?utm_content=DAGir3vZ230&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hf803200437
 
 ---
 
-## 🚀 Sobre o projeto
+🔎 **Visão Geral do Projeto**
 
-O sistema "Horas Discentes" tem como objetivo permitir que os estudantes de Engenharia de Software registrem e gerenciem suas horas complementares de forma centralizada. O site será responsivo (desktop e mobile) e permitirá:
-- Cadastro de certificados
-- Visualização de horas acumuladas
-- Acompanhamento das atividades
+O sistema "Horas Discentes" é uma plataforma online desenvolvida para gerenciar, registrar e validar as horas complementares dos estudantes do curso de Engenharia de Software. Os estudantes poderão fazer upload de certificados, acompanhar o total de horas acumuladas e consultar seu histórico de atividades de forma prática e organizada. A aplicação será responsiva, permitindo acesso via desktop e mobile.
 
----
-
-## 👥 Time do Projeto
-
-| Nome                | Função             |
-|---------------------|--------------------|
-| Ingrid Santos       | Infra / DevSecOps  |
-| Erimilson Silva     | Frontend           |
-| Erison Cavalcante   | Backend            |
-| Victoria Tiburcio   | UX Designer        |
+Nosso objetivo principal é facilitar o processo de registro das horas complementares, garantindo transparência, organização e agilidade tanto para os alunos quanto para a coordenação do curso.
 
 ---
 
-## 📚 Sprints
+👥 **Equipe do Projeto**
 
-- [Sprint 01](./Sprint-01)
-- [Sprint 02](./Sprint-02)
+| Nome                        | Função             | GitHub                  |
+|-----------------------------|--------------------|--------------------------|
+| Ingrid Lauanne Santos       | Infra / DevSecOps  | [ingriidssantoss](https://github.com/ingriidssantoss) |
+| Erimilson Silva             | Dev Front-End      | [Erysilva98](https://github.com/Erysilva98) |
+| Erison Cavalcante           | Dev Back-End       | [erison7596](https://github.com/erison7596) |
+| Maria Victoria Oliveira     | UX Designer        | [Mavi-Tiburcio](https://github.com/Mavi-Tiburcio) |
 
 ---
 
-✏️ *Esta Wiki é atualizada semanalmente com base no progresso do projeto.*
+📚 **Documentação / Marcos**
+
+### 🧠 Contexto de Engenharia de Software
+- Termo de Abertura do Projeto (TAP)
+- Documento de Visão
+- Requisitos Funcionais e Não Funcionais
+- Histórias de Usuário
+- Documento de Arquitetura
+- Modelagem de Dados (Entidade-Relacionamento)
+- Plano de Testes
+- Manual do Usuário
+
+### 🔐 Contexto de Segurança
+- Modelagem de Ameaças
+- Boas Práticas de Desenvolvimento Seguro
+- Automação de Verificação com GitHub Actions (`npm audit`)
+- Política de Pull Requests com revisão
+
+### ☁️ Contexto de Infra / DevSecOps
+- Guia de Execução e Deploy (futuramente com Docker/Vercel)
+- CI Inicial com GitHub Actions
+- Planejamento de CD futuro
+- Automatizações de segurança e build
+- Estrutura do repositório organizada com GitHub Flow
+
+---
+
+🎯 **Marcos Técnicos**
+
+---
+
+🔧 *Essa Wiki será atualizada a cada sprint com novas entregas, ajustes e decisões técnicas.*
