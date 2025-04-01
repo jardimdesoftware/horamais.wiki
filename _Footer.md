@@ -1,14 +1,16 @@
-👋 Olá, você está na Wiki do projeto **Horas Discentes**!
+## 👋 Bem-vindo à Wiki do Projeto **Horas Discentes**
 
 Aqui você encontrará todos os documentos, decisões, sprints e materiais técnicos do nosso projeto. Esta wiki serve como central de referência para a equipe e também para facilitar o acompanhamento do progresso por parte da orientação.
 
-📅 Relatórios de Sprint:  
+---
+
+### 📝 **Relatórios de Sprint**
 
 Todo relatório semanal semanal estará disponível neste link: https://www.canva.com/design/DAGir3vZ230/eTaKF7XiAsNnvNPOt5jGkA/view?utm_content=DAGir3vZ230&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hf803200437
 
 ---
 
-🔎 **Visão Geral do Projeto**
+### 🔎 **Visão Geral do Projeto**
 
 O sistema "Horas Discentes" é uma plataforma online desenvolvida para gerenciar, registrar e validar as horas complementares dos estudantes do curso de Engenharia de Software. Os estudantes poderão fazer upload de certificados, acompanhar o total de horas acumuladas e consultar seu histórico de atividades de forma prática e organizada. A aplicação será responsiva, permitindo acesso via desktop e mobile.
 
@@ -16,7 +18,7 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 
 ---
 
-👥 **Equipe do Projeto**
+### 👥 **Equipe do Projeto**
 
 | Nome                        | Função             | GitHub                  |
 |-----------------------------|--------------------|--------------------------|
@@ -27,9 +29,9 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 
 ---
 
-📚 **Documentação / Marcos**
+### 📚 **Documentação / Marcos**
 
-### 🧠 Contexto de Engenharia de Software
+#### 🧠 Contexto de Engenharia de Software
 - Termo de Abertura do Projeto (TAP)
 - Documento de Visão
 - Requisitos Funcionais e Não Funcionais
@@ -39,13 +41,13 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 - Plano de Testes
 - Manual do Usuário
 
-### 🔐 Contexto de Segurança
+#### 🔐 Contexto de Segurança
 - Modelagem de Ameaças
 - Boas Práticas de Desenvolvimento Seguro
 - Automação de Verificação com GitHub Actions 
 - Política de Pull Requests com revisão
 
-### ☁️ Contexto de Infra / DevSecOps
+#### ☁️ Contexto de Infra / DevSecOps
 - Guia de Execução e Deploy (futuramente com Docker/Vercel)
 - CI Inicial com GitHub Actions
 - Planejamento de CD futuro
