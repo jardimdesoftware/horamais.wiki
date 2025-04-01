@@ -42,7 +42,7 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 ### 🔐 Contexto de Segurança
 - Modelagem de Ameaças
 - Boas Práticas de Desenvolvimento Seguro
-- Automação de Verificação com GitHub Actions (`npm audit`)
+- Automação de Verificação com GitHub Actions 
 - Política de Pull Requests com revisão
 
 ### ☁️ Contexto de Infra / DevSecOps
