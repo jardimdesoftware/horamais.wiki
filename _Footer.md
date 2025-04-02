@@ -47,7 +47,7 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 - Automação de Verificação com GitHub Actions 
 - Política de Pull Requests com revisão
 
-#### ☁️ Contexto de Infra / DevSecOps
+#### ☁️ **Contexto de Infra / DevSecOps**
 - Guia de Execução e Deploy (futuramente com Docker/Vercel)
 - CI Inicial com GitHub Actions
 - Planejamento de CD futuro
@@ -56,7 +56,9 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 
 ---
 
-#### **Documentos**
+#### 📚 **Documentos**
+
+
 
 ---
 
