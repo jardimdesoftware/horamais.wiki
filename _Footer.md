@@ -56,7 +56,10 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 
 ---
 
-#### 📚 **Documentos**
+## 📚 Documentação
+
+- [Termo de Abertura do Projeto (TAP)](./Termo-de-Abertura-do-Projeto-(TAP))
+
 
 
 
