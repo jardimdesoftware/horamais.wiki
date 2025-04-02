@@ -1,4 +1,4 @@
-## 👋 Bem-vindo à Wiki do Projeto **Horas Discentes**
+# 👋 Bem-vindo à Wiki do Projeto **Horas Discentes**
 
 Aqui você encontrará todos os documentos, decisões, sprints e materiais técnicos do nosso projeto. Esta wiki serve como central de referência para a equipe e também para facilitar o acompanhamento do progresso por parte da orientação.
 
@@ -56,7 +56,7 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 
 ---
 
-🎯 **Marcos Técnicos**
+#### **Documentos**
 
 ---
 
