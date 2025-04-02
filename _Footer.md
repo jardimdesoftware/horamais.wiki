@@ -4,13 +4,13 @@ Aqui você encontrará todos os documentos, decisões, sprints e materiais técn
 
 ---
 
-### 📝 **Relatórios de Sprint**
+## 📝 **Relatórios de Sprint**
 
 Todo relatório semanal semanal estará disponível neste link: https://www.canva.com/design/DAGir3vZ230/eTaKF7XiAsNnvNPOt5jGkA/view?utm_content=DAGir3vZ230&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hf803200437
 
 ---
 
-### 🔎 **Visão Geral do Projeto**
+## 🔎 **Visão Geral do Projeto**
 
 O sistema "Horas Discentes" é uma plataforma online desenvolvida para gerenciar, registrar e validar as horas complementares dos estudantes do curso de Engenharia de Software. Os estudantes poderão fazer upload de certificados, acompanhar o total de horas acumuladas e consultar seu histórico de atividades de forma prática e organizada. A aplicação será responsiva, permitindo acesso via desktop e mobile.
 
@@ -18,7 +18,7 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 
 ---
 
-### 👥 **Equipe do Projeto**
+## 👥 **Equipe do Projeto**
 
 | Nome                        | Função             | GitHub                  |
 |-----------------------------|--------------------|--------------------------|
@@ -29,10 +29,10 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 
 ---
 
-### 📚 **Documentação / Marcos**
+## 📚 **Documentação / Marcos**
 
-#### 🧠 Contexto de Engenharia de Software
-- Termo de Abertura do Projeto (TAP)
+### 🧠 Contexto de Engenharia de Software
+* - [Termo de Abertura do Projeto (TAP)](./Termo-de-Abertura-do-Projeto-(TAP))
 - Documento de Visão
 - Requisitos Funcionais e Não Funcionais
 - Histórias de Usuário
@@ -53,15 +53,6 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 - Planejamento de CD futuro
 - Automatizações de segurança e build
 - Estrutura do repositório organizada com GitHub Flow
-
----
-
-## 📚 Documentação
-
-- [Termo de Abertura do Projeto (TAP)](./Termo-de-Abertura-do-Projeto-(TAP))
-
-
-
 
 ---
 
