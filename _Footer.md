@@ -33,7 +33,7 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 
 ### 🧠 Contexto de Engenharia de Software
 - [Termo de Abertura do Projeto (TAP)](./Termo-de-Abertura-do-Projeto-(TAP))
-- Documento de Visão
+- [Documento de Visão](./Documento-de-Visão)
 - Requisitos Funcionais e Não Funcionais
 - Histórias de Usuário
 - Documento de Arquitetura
