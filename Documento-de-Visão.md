@@ -79,6 +79,10 @@ A digitalização do processo de registro e validação das horas complementares
 
 * Emissão de certificados ou históricos escolares
 
+## 6. Conclusão 
+
+O sistema Horas Discentes representa uma solução prática e moderna para a gestão das atividades complementares do curso de Engenharia de Software. Através da digitalização do processo, o projeto busca tornar o controle das horas mais eficiente, transparente e acessível para todos os envolvidos. Com base em objetivos SMART, o planejamento oferece um caminho estruturado e mensurável para a entrega de um MVP funcional, dentro dos prazos definidos pela equipe e alinhado às necessidades da instituição.
+
 
 
 
