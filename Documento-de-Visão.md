@@ -67,13 +67,11 @@ A digitalização do processo de registro e validação das horas complementares
 
 * Painel com total de horas por categoria e status dos certificados
 
-* Área administrativa para validação manual ou automática
+* Área administrativa para validação manual
 
 * Responsividade para mobile e desktop
 
 ### 5.2 Escopo - Exclusões
-
-* Integração com sistemas acadêmicos oficiais
 
 * Geração automática de relatórios oficiais
 
@@ -81,7 +79,6 @@ A digitalização do processo de registro e validação das horas complementares
 
 * Emissão de certificados ou históricos escolares
 
-* Suporte a outros cursos (neste MVP)
 
 
 
