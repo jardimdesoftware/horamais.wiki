@@ -25,68 +25,70 @@ Este projeto visa entregar uma aplicação web acessível via desktop e mobile, 
 
 * Painel de Progresso: Exibição visual da carga horária já acumulada, por categoria e total geral.
 
-* Validação Manual ou Automática: A depender das regras definidas pelo curso.
+* Validação Manual: A depender das regras definidas pelo curso.
 
 * Histórico de Atividades: Consulta de status e certificados já enviados.
 
 ## 3. Escopo do Projeto
 ### 3.1 Escopo – Inclusões
-Desenvolvimento da interface para cadastro e login de estudantes.
 
-Tela para upload de certificados com visualização em lista.
+* Desenvolvimento da interface para cadastro e login de estudantes.
 
-Painel com total de horas por categoria e acumulado.
+* Tela para upload de certificados com visualização em lista.
 
-Área administrativa para validação de certificados.
+* Painel com total de horas por categoria e acumulado.
 
-Responsividade para uso em diferentes dispositivos.
+* Área administrativa para validação de certificados.
+
+* Responsividade para uso em diferentes dispositivos.
 
 ### 3.2 Escopo – Exclusões
-Integração com sistemas acadêmicos oficiais (Q-Acadêmico).
 
-Controle financeiro ou acadêmico.
+* Controle acadêmico.
 
-Geração automática de relatórios acadêmicos oficiais.
+* Geração automática de relatórios acadêmicos oficiais.
 
 Funcionalidades relacionadas a outras atividades curriculares obrigatórias.
 
 ## 4. Requisitos de Sucesso
-Prazo: O sistema deve ser entregue dentro do semestre letivo (aproximadamente 4 meses).
 
-Usabilidade: A plataforma deve ser simples de navegar e usar, mesmo por estudantes com pouca familiaridade com tecnologia.
+* Prazo: O sistema deve ser entregue dentro do semestre letivo (aproximadamente 4 meses).
 
-Responsividade: O sistema deve funcionar bem em dispositivos móveis e desktops.
+* Usabilidade: A plataforma deve ser simples de navegar e usar, mesmo por estudantes com pouca familiaridade com tecnologia.
 
-Segurança: Os dados dos estudantes devem ser protegidos por autenticação e armazenamento seguro.
+* Responsividade: O sistema deve funcionar bem em dispositivos móveis e desktops.
 
-Confiabilidade: O sistema deve processar corretamente a contagem de horas e manter histórico de alterações.
+* Segurança: Os dados dos estudantes devem ser protegidos por autenticação e armazenamento seguro.
+
+* Confiabilidade: O sistema deve processar corretamente a contagem de horas e manter histórico de alterações.
 
 ## 5. Premissas
-O sistema será utilizado exclusivamente por estudantes e coordenadores do curso de Engenharia de Software do IFPE - Belo Jardim.
 
-O desenvolvimento seguirá boas práticas de versionamento (GitHub Flow) e segurança (OWASP).
+* O sistema será utilizado exclusivamente por estudantes e coordenadores do curso de Engenharia de Software do IFPE - Belo Jardim.
 
-O acesso ao sistema será realizado por navegador, sem necessidade de instalação.
+* O desenvolvimento seguirá boas práticas de versionamento (GitHub Flow) e segurança (OWASP).
 
-O projeto será conduzido por uma equipe multidisciplinar (Dev Frontend, Backend, UX e DevSecOps).
+* O acesso ao sistema será realizado por navegador, sem necessidade de instalação.
+
+* O projeto será conduzido por uma equipe multidisciplinar (Dev Frontend, Backend, UX e DevSecOps).
 
 ## 6. Restrições
-Prazo: Entrega até o final do semestre letivo.
+* Prazo: Entrega até o final do semestre letivo.
 
-Equipe: Equipe composta por 4 integrantes, com tempo parcial disponível.
+* Equipe: Equipe composta por 4 integrantes, com tempo parcial disponível.
 
-Recursos: A aplicação será hospedada gratuitamente ou com recursos de baixo custo (ex: GitHub Pages, Vercel).
+* Recursos: A aplicação será hospedada gratuitamente ou com recursos de baixo custo (ex: GitHub Pages, Vercel).
 
-Escopo: Expansões como integração com sistemas acadêmicos só serão consideradas após a entrega do MVP.
+* Escopo: Expansões como integração com sistemas acadêmicos só serão consideradas após a entrega do MVP.
 
 ## 7. Riscos
-Atrasos nas entregas: Risco de atraso devido a atividades paralelas dos membros da equipe.
+* Atrasos nas entregas: Risco de atraso devido a atividades paralelas dos membros da equipe.
 
-Mudanças nos requisitos: Ajustes inesperados nas regras acadêmicas podem impactar o escopo.
+* Mudanças nos requisitos: Ajustes inesperados nas regras acadêmicas podem impactar o escopo.
 
-Dependência de validação manual: A coordenação pode exigir validação mais criteriosa, afetando o fluxo automatizado.
+* Dependência de validação manual: A coordenação pode exigir validação mais criteriosa, afetando o fluxo automatizado.
 
-Conectividade: Estudantes com baixa conexão podem enfrentar dificuldades de upload de arquivos.
+* Conectividade: Estudantes com baixa conexão podem enfrentar dificuldades de upload de arquivos.
 
 
 
