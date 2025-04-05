@@ -6,7 +6,7 @@ Aqui você encontrará todos os documentos, decisões, sprints e materiais técn
 
 ## 📝 **Relatórios de Sprint**
 
-Todo relatório semanal semanal estará disponível neste link: https://www.canva.com/design/DAGir3vZ230/eTaKF7XiAsNnvNPOt5jGkA/view?utm_content=DAGir3vZ230&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hf803200437
+Todo relatório semanal estará disponível neste link: https://www.canva.com/design/DAGir3vZ230/eTaKF7XiAsNnvNPOt5jGkA/view?utm_content=DAGir3vZ230&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hf803200437
 
 ---
 
