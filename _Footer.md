@@ -9,6 +9,11 @@ Aqui você encontrará todos os documentos, decisões, sprints e materiais técn
 Todo relatório semanal estará disponível neste link: https://www.canva.com/design/DAGir3vZ230/eTaKF7XiAsNnvNPOt5jGkA/view?utm_content=DAGir3vZ230&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hf803200437
 
 ---
+## 📝 **Protótipo no Figma**
+
+Confira o protótipo no Figma: https://www.figma.com/design/dFS5EWIdVYwzbxNeLUx5Jt/horas-discentes?node-id=0-1&t=mgdlyw9bj09DzuCH-1
+
+---
 
 ## 🔎 **Visão Geral do Projeto**
 
