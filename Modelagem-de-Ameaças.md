@@ -1,4 +1,4 @@
-# Modelo de Documento para Modelagem de Ameaças
+# Documento para Modelagem de Ameaças
 
 ## 1. Introdução
 
