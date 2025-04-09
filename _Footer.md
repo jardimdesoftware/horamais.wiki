@@ -46,7 +46,7 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 - Manual do Usuário
 
 #### 🔐 Contexto de Segurança
-- Modelagem de Ameaças
+- [Modelagem de Ameaças](./Modelagem-de-Ameaças)
 - Boas Práticas de Desenvolvimento Seguro
 - Automação de Verificação com GitHub Actions 
 - Política de Pull Requests com revisão
