@@ -4,8 +4,10 @@
 
 Este documento tem como objetivo identificar e classificar ameaças potenciais ao sistema **Horas Discentes**, utilizando as metodologias **STRIDE** e **DREAD**. A modelagem de ameaças é essencial para mitigar riscos e garantir a segurança do sistema. O conteúdo aqui apresentado também segue diretrizes do [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html).
 
+## 2. Diagrama de Modelagem de Ameaça
+![diagrama-ameaça](https://github.com/user-attachments/assets/7328d891-df89-4a3b-98fd-3612d3009fdf)
 
-## 2. Identificação dos Componentes do Sistema
+## 3. Identificação dos Componentes do Sistema
 
 Os seguintes componentes do sistema serão analisados:
 
@@ -20,7 +22,7 @@ Os seguintes componentes do sistema serão analisados:
   - Coordenador do Curso
   - Aluno
 
-## 3. Análise de Ameaças (STRIDE)
+## 4. Análise de Ameaças (STRIDE)
 
 As ameaças foram classificadas conforme a metodologia **STRIDE**, e mapeadas com o **OWASP Top 10 (2021)** quando aplicável:
 
@@ -34,7 +36,7 @@ As ameaças foram classificadas conforme a metodologia **STRIDE**, e mapeadas co
 | Elevation of Privilege (Elevação de Privilégio) | Acesso indevido a funções críticas. | RBAC e validações por Role. | A01: Broken Access Control |
 
 
-### 3.1. API de Gerenciamento de Horas
+### 4.1. API de Gerenciamento de Horas
 
 | Tipo STRIDE | Ameaça | Descrição | Mitigação |
 |-------------|--------|-----------|-----------|
@@ -46,7 +48,7 @@ As ameaças foram classificadas conforme a metodologia **STRIDE**, e mapeadas co
 | Elevation of Privilege | Usuário tenta acessar funções administrativas | Escalada de privilégios por falhas de controle | Definição e verificação clara de Roles com UserManager.IsInRoleAsync e políticas de autorização robustas |
 
 
-### 3.2. Banco de Dados
+### 4.2. Banco de Dados
 
 | Tipo STRIDE | Ameaça | Descrição | Mitigação |
 |-------------|--------|-----------|-----------|
@@ -54,7 +56,7 @@ As ameaças foram classificadas conforme a metodologia **STRIDE**, e mapeadas co
 | Information Disclosure | Backup não criptografado | Dados expostos em dumps de backup | Criptografia em repouso |
 | Elevation of Privilege | Acesso root ao banco | Falha na separação de privilégios | Princípio de menor privilégio, contas separadas para app/admin |
 
-### 3.3. Frontend
+### 4.3. Frontend
 
 | Tipo STRIDE | Ameaça | Descrição | Mitigação |
 |-------------|--------|-----------|-----------|
@@ -63,7 +65,7 @@ As ameaças foram classificadas conforme a metodologia **STRIDE**, e mapeadas co
 | Tampering | Alteração do frontend via extensão | Modificação de scripts no navegador | CSP (Content Security Policy) e integridade de scripts |
 
 
-## 4. Avaliação de Riscos (Modelo DREAD)
+## 5. Avaliação de Riscos (Modelo DREAD)
 
 A pontuação DREAD é feita de acordo com os seguintes critérios (0 a 10):
 
@@ -83,9 +85,9 @@ A pontuação DREAD é feita de acordo com os seguintes critérios (0 a 10):
 | Acesso administrativo não autorizado | 10 | 4 | 3 | 10 | 6 | 6.6 | Alta |
 | Requisições em massa (DoS) | 6 | 7 | 6 | 9 | 5 | 6.6 | Média |
 
-## 5. Recomendações de Mitigação
+## 6. Recomendações de Mitigação
 
-### 5.1 Armazenamento Seguro de Senhas
+### 6.1 Armazenamento Seguro de Senhas
 
 Utilizar o **ASP.NET Core Identity**, que aplica **hashing com PBKDF2** por padrão:
 
@@ -94,7 +96,7 @@ var passwordHasher = new PasswordHasher<ApplicationUser>();
 user.PasswordHash = passwordHasher.HashPassword(user, plainPassword);
 ```
 
-### 5.2 Proteção contra SQL Injection
+### 6.2 Proteção contra SQL Injection
 
 Utilizar Entity Framework Core com PostgreSQL (Npgsql) e evitar comandos SQL brutos:
 
@@ -111,7 +113,7 @@ import DOMPurify from 'dompurify';
 const cleanInput = DOMPurify.sanitize(userInput);
 ```
 
-### 5.4 Proteção contra Ataques de Força Bruta
+### 6.4 Proteção contra Ataques de Força Bruta
 
 Implementar Rate Limiting no .NET:
 
@@ -129,7 +131,7 @@ builder.Services.AddRateLimiter(options =>
 });
 ```
 
-## 6. Ferramentas de Segurança Utilizadas
+## 7. Ferramentas de Segurança Utilizadas
 
 | Ferramenta | Tipo | Uso |
 |-----------|------|-----|
@@ -150,7 +152,7 @@ builder.Services.AddRateLimiter(options =>
 | OWASP ZAP                 | 2.12.0  |
 | SonarQube                 | 10.x    |
 
-## 7. Confirmação de Leitura e Aprovação
+## 8. Confirmação de Leitura e Aprovação
 
 | Nome              | Função no Projeto | Leu e Aprovou  |
 |-------------------|-------------------|----------------|
@@ -159,13 +161,6 @@ builder.Services.AddRateLimiter(options =>
 | Ingrid Lauanne    | DevOps            | Sim            |
 | Victoria Tibúrcio | PO                | Sim            |
 
-## 8. Conclusão
+## 9. Conclusão
 
 A modelagem de ameaças do sistema **Horas Discentes**, baseada nas metodologias **STRIDE** e **DREAD**, fornece uma estrutura clara e eficaz para avaliação de riscos. As medidas de mitigação aqui descritas, aplicadas ao stack com **.NET**, **PostgreSQL** e **Next.js**, fortalecem significativamente a segurança geral do sistema.
-
-Este documento deve:
-
-- Ser citado no `README.md` do repositório como parte da documentação técnica.
-- Ser revisado a cada trimestre ou sempre que houver mudanças significativas no código ou infraestrutura.
-- Ter leitura obrigatória por todos os membros do projeto, especialmente **Devs**, **DevOps** e **POs**.
-- Estar em conformidade com os princípios de [Design Seguro da OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html).
