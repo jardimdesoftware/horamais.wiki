@@ -40,6 +40,7 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 - [Termo de Abertura do Projeto (TAP)](./Termo-de-Abertura-do-Projeto-(TAP))
 - [Documento de Visão](./Documento-de-Visão)
 - [Documento de Requisitos](./Documento-de-Requisitos)
+- [Documento de Modelagem de Dados](./Documento-de-Modelagem-de-Dados)
 - [Modelagem de Ameaças](./Modelagem-de-Ameaças)
 - [ Guia de Boas Práticas de Desenvolvimento Seguro](./Guia-de-Boas-Práticas-de-Desenvolvimento-Seguro)
 
