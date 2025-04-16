@@ -85,12 +85,9 @@ O sistema é composto por usuários de diferentes papéis (aluno, coordenador, s
 
 ---
 
-## 5. Diagrama ER (descrito em texto)
+## 5. Diagrama ER
 
-[Campus] ---< [Curso] ---< [Usuario] >--- [AtividadeComplementar] --- [CategoriaAtividade] | +--- Avaliada por ---> [Usuario (Avaliador)]
-
-yaml
-Copiar código
+![diagrama_ER](https://github.com/user-attachments/assets/171d59b6-7b87-4a5a-8a69-2483a7ab9fb3)
 
 ---
 
@@ -113,13 +110,3 @@ Copiar código
 ## 7. Considerações Finais
 
 A modelagem de dados foi construída visando flexibilidade para diferentes perfis de usuários e escalabilidade para diferentes campi e cursos. A utilização de UUIDs permite distribuição eficiente entre ambientes. A modelagem garante segurança e integridade com uso de restrições claras e relacionamentos bem definidos.
-
-
-
-
-
-
-
-
-
-
