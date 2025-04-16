@@ -34,29 +34,15 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 
 ---
 
-## 📚 **Documentação / Marcos**
+## 📚 **Documentação**
 
 ### 🧠 Contexto de Engenharia de Software
 - [Termo de Abertura do Projeto (TAP)](./Termo-de-Abertura-do-Projeto-(TAP))
 - [Documento de Visão](./Documento-de-Visão)
 - [Documento de Requisitos](./Documento-de-Requisitos)
-- Documento de Arquitetura
-- Modelagem de Dados (Entidade-Relacionamento)
-- Plano de Testes
-- Manual do Usuário
-
-#### 🔐 Contexto de Segurança
 - [Modelagem de Ameaças](./Modelagem-de-Ameaças)
-- Boas Práticas de Desenvolvimento Seguro
-- Automação de Verificação com GitHub Actions 
-- Política de Pull Requests com revisão
+- [ Guia de Boas Práticas de Desenvolvimento Seguro](./Guia-de-Boas-Práticas-de-Desenvolvimento-Seguro)
 
-#### ☁️ **Contexto de Infra / DevSecOps**
-- Guia de Execução e Deploy (futuramente com Docker/Vercel)
-- CI Inicial com GitHub Actions
-- Planejamento de CD futuro
-- Automatizações de segurança e build
-- Estrutura do repositório organizada com GitHub Flow
 
 ---
 
