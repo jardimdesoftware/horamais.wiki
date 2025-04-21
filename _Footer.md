@@ -37,12 +37,14 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 ## 📚 **Documentação**
 
 ### 🧠 Contexto de Engenharia de Software
-- [Termo de Abertura do Projeto (TAP)](./Termo-de-Abertura-do-Projeto-(TAP))
-- [Documento de Visão](./Documento-de-Visão)
-- [Documento de Requisitos](./Documento-de-Requisitos)
-- [Documento de Modelagem de Dados](./Documento-de-Modelagem-de-Dados)
-- [Modelagem de Ameaças](./Modelagem-de-Ameaças)
-- [ Guia de Boas Práticas de Desenvolvimento Seguro](./Guia-de-Boas-Práticas-de-Desenvolvimento-Seguro)
+1.  [Termo de Abertura do Projeto (TAP)](./Termo-de-Abertura-do-Projeto-(TAP))
+2.  [Documento de Visão](./Documento-de-Visão)
+3.  [Documento de Requisitos](./Documento-de-Requisitos)
+4.  [Documento de Arquitetura](./Documento-de-Arquitetura)
+5.  [Documento de Modelagem de Dados](./Documento-de-Modelagem-de-Dados)
+6.  [Modelagem de Ameaças](./Modelagem-de-Ameaças)
+7.  [Guia de Boas Práticas de Desenvolvimento Seguro](./Guia-de-Boas-Práticas-de-Desenvolvimento-Seguro)
+8.  [Análise de Concorrência](./Análise-de-Concorrência)
 
 
 ---
