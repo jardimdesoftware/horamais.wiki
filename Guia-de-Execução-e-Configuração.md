@@ -205,18 +205,19 @@ O fluxo realiza:
   - `ghcr.io/ifpebj-ti/horas-discentes-frontend`
   - `ghcr.io/ifpebj-ti/horas-discentes-backend`
 
-### 🔒 Verificação de segurança (NGC)
+## 7. Verificação de segurança (NGC)
 
 Durante o processo de CI, cada imagem é escaneada com o seguinte comando:
 
-```bash
+```
 docker scout cves --only-severity critical --exit-code 1 nome-da-imagem
+```
 
-## 11. CI/CD via GitHub Actions
+## 8. CI/CD via GitHub Actions
 
 O projeto utiliza um fluxo de CI/CD dividido em dois jobs principais:
 
-### 🔧 Frontend CI/CD
+### Frontend CI/CD
 - Instala dependências do diretório `front/`
 - Executa `npm run lint`
 - Builda a imagem Docker do frontend
@@ -224,7 +225,7 @@ O projeto utiliza um fluxo de CI/CD dividido em dois jobs principais:
 - Publica a imagem no GHCR em:
   - `ghcr.io/ifpebj-ti/horas-discentes-frontend:latest`
 
-### 🔧 Backend CI/CD
+### Backend CI/CD
 - Restaura dependências do projeto .NET no diretório `Back/`
 - Builda a imagem Docker do backend
 - Escaneia a imagem com **Docker Scout**
@@ -239,7 +240,7 @@ Acompanhe as execuções na aba [Actions](https://github.com/ifpebj-ti/horas-dis
 
 ---
 
-## 7. Conclusão
+## 9. Conclusão
 
 Com Docker, Docker Compose e GitHub Actions, o projeto **Horas Discentes** é executado em um ambiente isolado, seguro e automatizado.  
 
