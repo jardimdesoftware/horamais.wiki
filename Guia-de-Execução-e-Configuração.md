@@ -37,9 +37,60 @@ Este guia mostra como configurar e executar o projeto **Horas Discentes** localm
 
 ---
 
-## 3. docker-compose.yml
+### 2.1 Front/Dockerfile
 
-```yaml
+```
+FROM node:18-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+FROM node:18-alpine AS production
+WORKDIR /app
+COPY --from=builder /app/.next ./.next
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/package*.json ./
+COPY --from=builder /app/node_modules ./node_modules
+EXPOSE 3000
+CMD ["npm", "start"]
+```
+
+## 2.2 Back/Dockerfile
+
+```
+# Stage de build 
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+RUN echo "Conteúdo de /src antes da cópia do Back:"
+RUN ls -al /src
+COPY Back/Back.csproj ./Back/
+WORKDIR /src/Back
+RUN dotnet restore "Back.csproj"
+COPY Back/. ./
+RUN dotnet build "Back.csproj" -c Release -o /app/build
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS publish
+WORKDIR /app
+COPY --from=build /app/build .
+EXPOSE 5000
+ENTRYPOINT ["dotnet", "Back.dll"]
+```
+
+## 2.3 db/Dockerfile
+
+```
+FROM postgres:15-alpine
+
+ENV POSTGRES_USER=horas_discentes_user
+ENV POSTGRES_PASSWORD=senha_segura
+ENV POSTGRES_DB=horas_discentes_db
+
+EXPOSE 5432
+```
+
+## 2.4 docker.compose.yml
+
+```
 version: '3.8'
 services:
   frontend:
@@ -56,7 +107,6 @@ services:
       - db
     networks:
       - app-network
-
   backend:
     build:
       context: .
@@ -66,11 +116,11 @@ services:
       - "5000:5000"
     environment:
       DATABASE_URL: "postgresql://horas_discentes_user:senha_segura@db:5432/horas_discentes_db"
+      ASPNETCORE_URLS: http://+:5000
     depends_on:
       - db
     networks:
       - app-network
-
   db:
     build:
       context: ./db
@@ -86,77 +136,16 @@ services:
       - db_data:/var/lib/postgresql/data
     networks:
       - app-network
-
 networks:
   app-network:
     driver: bridge
-
 volumes:
   db_data:
 ```
 
 ---
 
-## 4. Dockerfile do Backend (`Back/Dockerfile`)
-
-```dockerfile
-# Stage de build
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
-WORKDIR /src
-COPY ["Back/Back.csproj", "Back/"]
-RUN dotnet restore "Back/Back.csproj"
-COPY . .
-WORKDIR "/src/Back"
-RUN dotnet build "Back.csproj" -c Release -o /app/build
-
-# Stage de publicação
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS publish
-WORKDIR /app
-COPY --from=build /app/build ./
-ENTRYPOINT ["dotnet", "Back.dll"]
-```
-
----
-
-## 5. Dockerfile do Frontend (`front/Dockerfile`)
-
-```dockerfile
-FROM node:18-alpine AS builder
-WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-RUN npm run build
-
-FROM node:18-alpine AS production
-WORKDIR /app
-COPY --from=builder /app/.next ./.next
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/package*.json ./
-RUN npm install --production
-RUN echo "Conteúdo de /app na etapa de produção:"
-RUN ls -al /app
-EXPOSE 3000
-CMD ["npm", "start"]
-```
-
----
-
-## 6. Dockerfile do Banco de Dados (`db/Dockerfile`)
-
-```dockerfile
-FROM postgres:15-alpine
-
-ENV POSTGRES_USER=horas_discentes_user
-ENV POSTGRES_PASSWORD=senha_segura
-ENV POSTGRES_DB=horas_discentes_db
-
-EXPOSE 5432
-```
-
----
-
-## 7. Executando o Projeto
+## 3. Executando o Projeto
 
 1. Abra o terminal na raiz do projeto (onde está o `docker-compose.yml`)
 2. Execute o comando:
@@ -181,7 +170,7 @@ docker ps
 
 ---
 
-## 8. Encerrando a Execução
+## 4. Encerrando a Execução
 
 Para parar os containers:
 
@@ -197,18 +186,67 @@ docker-compose down -v
 
 ---
 
-## 9. Integração entre os Componentes
+## 5. Integração entre os Componentes
 
 O frontend se comunica com o backend via `NEXT_PUBLIC_BACKEND_URL`. Esse backend acessa o banco PostgreSQL via string de conexão no `DATABASE_URL`. Todos os serviços rodam dentro da mesma `app-network`, garantindo comunicação interna entre os containers.
 
 ---
 
-## 10. Publicação e Segurança
+## 6. Publicação e Segurança
 
-As imagens Docker podem ser publicadas no **GitHub Container Registry (GHCR)**. Utilize o **GitHub Actions** para automatizar esse processo e aplicar ferramentas como o **Docker Scout** para análise de vulnerabilidades.
+As imagens Docker do projeto são publicadas automaticamente no **GitHub Container Registry (GHCR)** por meio da esteira de integração contínua (CI/CD) configurada no GitHub Actions.
+
+O fluxo realiza:
+
+- ✅ Lint automático no frontend (`npm run lint`)
+- ✅ Build automatizado das imagens Docker (frontend e backend)
+- ✅ Análise de vulnerabilidades com **Docker Scout**
+- ✅ Push automático das imagens para:
+  - `ghcr.io/ifpebj-ti/horas-discentes-frontend`
+  - `ghcr.io/ifpebj-ti/horas-discentes-backend`
+
+### 🔒 Verificação de segurança (NGC)
+
+Durante o processo de CI, cada imagem é escaneada com o seguinte comando:
+
+```bash
+docker scout cves --only-severity critical --exit-code 1 nome-da-imagem
+
+## 11. CI/CD via GitHub Actions
+
+O projeto utiliza um fluxo de CI/CD dividido em dois jobs principais:
+
+### 🔧 Frontend CI/CD
+- Instala dependências do diretório `front/`
+- Executa `npm run lint`
+- Builda a imagem Docker do frontend
+- Escaneia a imagem com **Docker Scout**
+- Publica a imagem no GHCR em:
+  - `ghcr.io/ifpebj-ti/horas-discentes-frontend:latest`
+
+### 🔧 Backend CI/CD
+- Restaura dependências do projeto .NET no diretório `Back/`
+- Builda a imagem Docker do backend
+- Escaneia a imagem com **Docker Scout**
+- Publica a imagem no GHCR em:
+  - `ghcr.io/ifpebj-ti/horas-discentes-backend:latest`
+
+A esteira de CI/CD é acionada automaticamente em:
+- Commits na branch `main`
+- Pull Requests que alterem os diretórios `front/` ou `Back/`
+
+Acompanhe as execuções na aba [Actions](https://github.com/ifpebj-ti/horas-discentes/actions) do repositório.
 
 ---
 
-## 11. Conclusão
+## 7. Conclusão
 
-Com Docker e Docker Compose, você tem um ambiente isolado e consistente para desenvolver, testar e executar o sistema Horas Discentes. Isso facilita a colaboração, reprodução de bugs e futura implantação.
+Com Docker, Docker Compose e GitHub Actions, o projeto **Horas Discentes** é executado em um ambiente isolado, seguro e automatizado.  
+
+O uso de CI/CD garante que cada nova modificação passe por:
+- Validação de código (`lint`)
+- Build de imagens Docker
+- Análise de vulnerabilidades críticas (NGC)
+- Publicação das imagens no **GitHub Container Registry (GHCR)**
+
+Isso proporciona um fluxo moderno de desenvolvimento, que facilita testes, colaboração em equipe e a futura implantação em ambientes de produção.
