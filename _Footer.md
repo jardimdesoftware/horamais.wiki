@@ -46,7 +46,7 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 7.  [Guia de Boas Práticas de Desenvolvimento Seguro](./Guia-de-Boas-Práticas-de-Desenvolvimento-Seguro)
 8. [Guia de Execução e Configuração](./Guia-de-Execução-e-Configuração)
 9.  [Análise de Concorrência](./Análise-de-Concorrência)
-10. [Manual do Usuário] (./Manual-do-Usuário)
+10. [Manual do Usuário](./Manual-do-Usuário)
 
 
 ---
