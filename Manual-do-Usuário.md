@@ -28,12 +28,14 @@
 
 ## 1. Primeiros Acessos
 
-### Login
+### 1.1. Login
+
 - Acesse a página inicial de login.
 - Insira seu email institucional e senha.
 - Clique em **Entrar**.
 
-### Primeiro Acesso - Aluno
+### 1.2. Primeiro Acesso - Aluno
+
 1. Clique em **Primeiro Acesso?**  
 2. Insira o código da turma fornecido pelo coordenador ou secretaria.  
 3. Preencha o formulário com seus dados:
@@ -43,7 +45,8 @@
    - Senha segura (mínimo de 8 caracteres, incluindo maiúscula, minúscula, número e caractere especial)  
 4. Clique em **Finalizar**.
 
-### Primeiro Acesso - Coordenador
+### 1.3. Primeiro Acesso - Coordenador
+
 1. Clique em **Criar Conta de Coordenador**.  
 2. Preencha os seguintes campos:
    - Nome completo  
@@ -57,14 +60,16 @@
 
 ## 2. Para Alunos
 
-### Tela Inicial
+### 2.1. Tela Inicial
+
 - Visualização do progresso nas atividades complementares e de extensão.  
 - Lista de certificados recentes com seus status:  
   - Aprovado  
   - Pendente  
   - Rejeitado
 
-### Enviar Certificado
+### 2.2. Enviar Certificado
+
 1. Clique em **Novo Certificado**.  
 2. Preencha os campos:
    - Título da Atividade  
@@ -77,7 +82,8 @@
 3. Anexe o comprovante (formatos aceitos: PDF, JPG, PNG).  
 4. Clique em **Enviar**.
 
-### Meus Certificados
+### 2.3. Meus Certificados
+
 - Acompanhe o status de todos os certificados enviados.  
 - Utilize filtros por status (pendente, aprovado, rejeitado) e por categoria.
 
@@ -85,10 +91,12 @@
 
 ## 3. Para Coordenadores
 
-### Acessar Curso
+### 3.1. Acessar Curso
+
 - Após login, selecione um curso para gerenciar.
 
-### Criar Novo Curso
+### 3.2. Criar Novo Curso
+
 1. Clique em **Novo Curso**.  
 2. Informe:
    - Nome do curso  
@@ -96,7 +104,8 @@
    - Se possui horas de extensão e a quantidade  
 3. Clique em **Criar Curso**.
 
-### Criar Nova Turma
+### 3.3. Criar Nova Turma
+
 1. Dentro do curso, clique em **Criar Nova Turma**.  
 2. Informe:
    - Período (formato: 2025.1)  
@@ -105,17 +114,20 @@
 3. Clique em **Criar Turma**.  
 4. O sistema irá gerar um código da turma, que deve ser enviado aos alunos.
 
-### Gerenciar Alunos
+### 3.4. Gerenciar Alunos
+
 - Visualize os alunos matriculados por turma.  
 - Consulte o progresso individual de horas complementares e de extensão.  
 - Altere o status de um aluno (Ativo/Inativo).
 
-### Gerenciar Horas
+### 3.5. Gerenciar Horas
+
 - Utilize filtros por nome e matrícula.  
 - Verifique os status "Carga Horária Finalizada" ou "Já Concluídos".  
 - Clique em **Baixar Informações** para exportar os dados.
 
-### Validar Certificados
+### 3.6. Validar Certificados
+
 - Acesse o menu **Validação de Certificados**.  
 - Use filtros por aluno, categoria ou status.  
 - Visualize os certificados enviados em PDF.  
