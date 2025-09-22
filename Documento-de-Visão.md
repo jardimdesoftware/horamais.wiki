@@ -46,8 +46,6 @@ A digitalização do processo de registro e validação das horas complementares
 
 ### 4.1 Identificação de Stakeholders
 
-### 4.1 Identificação de Stakeholders
-
 | **Stakeholder**          | **Descrição**                                                       | **Interesses**                                                    |
 |--------------------------|---------------------------------------------------------------------|-------------------------------------------------------------------|
 | Estudantes               | Usuários principais que enviarão certificados e acompanharão horas | Desejam praticidade, transparência e controle pessoal             |
