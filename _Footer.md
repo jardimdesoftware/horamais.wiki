@@ -6,12 +6,12 @@ Aqui você encontrará todos os documentos, decisões, sprints e materiais técn
 
 ## 📝 **Relatórios de Sprint**
 
-Todo relatório semanal estará disponível neste link: [Sprints Semanais](https://www.canva.com/design/DAGir3vZ230/eTaKF7XiAsNnvNPOt5jGkA/view?utm_content=DAGir3vZ230&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hf803200437)
+Todo relatório semanal estará disponível neste link: [Sistema de Gerenciamento de Horas Aulas - Horas Discentes](https://www.canva.com/design/DAGir3vZ230/eTaKF7XiAsNnvNPOt5jGkA/view?utm_content=DAGir3vZ230&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hf803200437)
 
 ---
 ## 📝 **Protótipo no Figma**
 
-Confira o protótipo no Figma: [Protótipo Figma](https://www.figma.com/design/dFS5EWIdVYwzbxNeLUx5Jt/horas-discentes?node-id=0-1&t=mgdlyw9bj09DzuCH-1)
+Confira o protótipo no Figma: [Protótipação do Projeto Horas-Discentes](https://www.figma.com/design/dFS5EWIdVYwzbxNeLUx5Jt/horas-discentes?node-id=0-1&t=mgdlyw9bj09DzuCH-1)
 
 ---
 
@@ -25,12 +25,12 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 
 ## 👥 **Equipe do Projeto**
 
-| Nome                        | Função             | GitHub                  |
-|-----------------------------|--------------------|--------------------------|
-| Ingrid Lauanne Santos       | Infra / DevSecOps  | [ingriidssantoss](https://github.com/ingriidssantoss) |
-| Erimilson Silva             | Dev Front-End      | [Erysilva98](https://github.com/Erysilva98) |
-| Erison Cavalcante           | Dev Back-End       | [erison7596](https://github.com/erison7596) |
-| Maria Victoria Oliveira     | UX Designer        | [Mavi-Tiburcio](https://github.com/Mavi-Tiburcio) |
+| Nome                                                      | Função             | Responsabilidades                  |
+|--------------------------------                           |--------------------|--------------------------|
+| [Ingrid Santos](https://github.com/ingriidssantoss)       | Infra / DevSecOps  | (https://github.com/ingriidssantoss)                        |
+| [Erimilson Silva](https://github.com/Erysilva98)          | Dev Front-End      |                              |                                                           |
+| [Erison Cavalcante](https://github.com/erison7596)        | Dev Back-End       |                             |
+| [Victoria Tiburcio](https://github.com/Mavi-Tiburcio)     | UX Designer        | UX Designer        | 
 
 ---
 
@@ -44,7 +44,7 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 5.  [Documento de Modelagem de Dados](./Documento-de-Modelagem-de-Dados)
 6.  [Modelagem de Ameaças](./Modelagem-de-Ameaças)
 7.  [Guia de Boas Práticas de Desenvolvimento Seguro](./Guia-de-Boas-Práticas-de-Desenvolvimento-Seguro)
-8. [Guia de Execução e Configuração](./Guia-de-Execução-e-Configuração)
+8.  [Guia de Execução e Configuração](./Guia-de-Execução-e-Configuração)
 9.  [Análise de Concorrência](./Análise-de-Concorrência)
 10. [Manual do Usuário](./Manual-do-Usuário)
 
