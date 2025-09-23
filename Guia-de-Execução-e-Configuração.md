@@ -24,7 +24,7 @@ Este guia mostra como configurar e executar o projeto **Horas Discentes** localm
 
 ```
 horas-discentes/
-├── .env                          # Arquivo de variáveis de ambiente
+├── .env                          
 ├── docker-compose.yml
 ├── Back/
 │   ├── Back.csproj
@@ -358,8 +358,14 @@ docker ps
 
 #### 3.4. Acesse a aplicação no navegador: 
 
-- Frontend: https://horamais.site
-Verifique o cadeado de segurança no navegador. 
+- Frontend: https://horamais.app
+
+🔑 Credenciais de acesso inicial
+
+Após a primeira execução, você poderá acessar o sistema com o usuário administrador padrão:
+
+- Login: admin@horamais.app
+- Senha: Senha@123
 
 ## 4. Configurando a Renovação Automática do SSL
 
