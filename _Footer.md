@@ -28,8 +28,8 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 | Nome                                                      | Função             | Responsabilidades                  |
 |--------------------------------                           |--------------------|--------------------------|
 | [Ingrid Santos](https://github.com/ingriidssantoss)       | Infra / DevSecOps  | (https://github.com/ingriidssantoss)                        |
-| [Erimilson Silva](https://github.com/Erysilva98)          | Dev Front-End      |                              |                                                           |
-| [Erison Cavalcante](https://github.com/erison7596)        | Dev Back-End       |                             |
+| [Erimilson Silva](https://github.com/Erysilva98)          | Dev Front-End      | Implementar a lógica de negócio, APIs, banco de dados, autenticação e segurança do sistema.                             |                                                           |
+| [Erison Cavalcante](https://github.com/erison7596)        | Dev Back-End       | Desenvolver a interface do usuário, garantir responsividade, acessibilidade e integração com o back-end.                            |
 | [Victoria Tiburcio](https://github.com/Mavi-Tiburcio)     | UX Designer        | UX Designer        | 
 
 ---
