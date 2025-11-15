@@ -1,0 +1,524 @@
+# Guia de Testes de Usuário - Sistema Horas Discentes
+
+## Introdução
+
+Este guia tem como objetivo fornecer cenários de teste para validar as funcionalidades do sistema de Horas Discentes do IFPE Campus Belo Jardim. Os testes estão escritos utilizando a metodologia **Gherkin**, que facilita a compreensão dos requisitos através de uma linguagem natural e estruturada.
+
+## Sobre o Método Gherkin
+
+Gherkin é uma linguagem de domínio específico que permite descrever comportamentos de software de forma compreensível tanto para técnicos quanto para não-técnicos. A estrutura básica segue o padrão:
+
+- **Funcionalidade (Feature)**: Descrição de alto nível da funcionalidade
+- **Cenário (Scenario)**: Situação específica a ser testada
+- **Dado (Given)**: Contexto inicial
+- **Quando (When)**: Ação executada
+- **Então (Then)**: Resultado esperado
+- **E (And)**: Continuação de qualquer uma das cláusulas anteriores
+
+---
+
+## 1. Autenticação e Acesso ao Sistema
+
+### Funcionalidade: Login no Sistema
+
+**Como** um usuário do sistema  
+**Eu quero** fazer login com minhas credenciais  
+**Para** acessar as funcionalidades do sistema de horas complementares
+
+#### Cenário 1.1: Login bem-sucedido com credenciais válidas ✅
+
+```gherkin
+Dado que estou na página de login do sistema
+E possuo credenciais válidas (usuário e senha)
+Quando eu insiro meu nome de usuário
+E insiro minha senha
+E clico no botão "Entrar"
+Então devo ser redirecionado para a página inicial do sistema
+E devo visualizar meu nome no cabeçalho do sistema
+```
+
+#### Cenário 1.2: Login com credenciais inválidas ✅
+
+```gherkin
+Dado que estou na página de login do sistema
+Quando eu insiro um nome de usuário inválido
+E insiro uma senha inválida
+E clico no botão "Entrar"
+Então devo ver uma mensagem de erro "Usuário ou senha incorretos"
+E devo permanecer na página de login
+```
+
+#### Cenário 1.3: Recuperação de senha ✅
+
+```gherkin
+Dado que estou na página de login do sistema
+Quando clico no link "Esqueci minha senha"
+E insiro meu e-mail cadastrado
+E clico em "Enviar"
+Então devo receber um e-mail com instruções para redefinir a senha
+E devo ver uma mensagem de confirmação "E-mail enviado com sucesso"
+```
+
+---
+
+## 2. Cadastro de turmas e atividades (Coordenador/Validador)
+
+### Funcionalidade: Cadastro de novas turmas e atividades
+
+**Como** um coordenador ou validador  
+**Eu quero** cadastrar novas turmas e/ou atividades para um curso  
+**Para** garantir que atendem aos critérios estabelecidos
+
+#### Cenário 2.1: Cadastro de Turma ✅
+
+```gherkin
+Dado que estou autenticado como coordenador/secretaria
+E desejo cadastrar uma nova turma para o curso
+Quando vou no menu principal clico em "Turma"
+E na tela de Cadastro de Turma do Curso seleciono "Criar Nova Turma"
+E adiciono as informações sobre a turma
+E clico em "Criar Turma"
+Então a turma deve ser cadastrada
+```
+
+#### Cenário 2.2: Edição/Deleção de Turma com informações erradas ❌
+
+```gherkin
+Dado que estou autenticado como coordenador/secretaria/Administrador
+E desejo remover uma turma para o curso cadastrada de forma errada
+Quando vou no menu principal clico em "Turma"
+E na tela de Cadastro de Turma do Curso seleciono a turma com nome errado e seleciono "Visualizar Turma"
+Não tenho informações de edição ou deleção da turma.
+```
+
+#### Cenário 2.3: Cadastro de Atividades Complementares ✅
+
+```gherkin
+Dado que estou autenticado como coordenador
+E estou desejo cadastrar uma atividade complementar para o curso
+Quando vou no menu principal clico em "Atividade"
+E na tela de Cadastro de Atividade do Curso seleciono "Complementares"
+E Clico em "Adicionar Atividade"
+E adiciono as informações relacionadas a atividade
+E clico em "Salvar Atividade"
+Então a atividade deve ser cadastrada
+```
+
+#### Cenário 2.4: Cadastro de Atividades de Extensão ✅
+
+```gherkin
+Dado que estou autenticado como coordenador
+E estou desejo cadastrar uma atividade de extensão para o curso
+Quando vou no menu principal clico em "Atividade"
+E na tela de Cadastro de Atividade do Curso seleciono "Extensão"
+E Clico em "Adicionar Atividade"
+E adiciono as informações relacionadas a atividade
+E clico em "Salvar Atividade"
+Então a atividade deve ser cadastrada
+```
+
+#### Cenário 2.5: Cadastro de Atividades com informações incorretas/fomato inválido ✅
+
+```gherkin
+Dado que estou autenticado como coordenador
+E estou desejo cadastrar uma atividade de extensão ou complementar para o curso
+Quando vou no menu principal clico em "Atividade"
+E na tela de Cadastro de Atividade do Curso seleciono "Extensão" ou Complementar
+E Clico em "Adicionar Atividade"
+E adiciono as informações relacionadas a atividade de maneira incorreta (números negativos, maiores que 500 ou faltando informações)
+O sistema deve informar o erro no campo específico
+E a atividade não ser cadastrada
+```
+
+#### Cenário 2.6: Edição/Deleção de atividades com informações erradas ❌
+
+```gherkin
+Dado que estou autenticado como coordenador/secretaria/Administrador
+E desejo remover/alterar uma atividades para o curso cadastrada de forma errada
+Quando vou no menu principal clico em "Atividade"
+E na tela de Cadastro de Atividades do Curso são apresentadas as atividades
+Não tenho informações de edição ou deleção da atividade
+```
+
+---
+
+## 3. Cadastro e Submissão de Horas Complementares
+
+### Funcionalidade: Submissão de Atividades Complementares
+
+**Como** um discente  
+**Eu quero** cadastrar minhas atividades complementares  
+**Para** ter as horas validadas e contabilizadas
+
+#### Cenário 3.1: Cadastro de nova atividade complementar com sucesso
+
+```gherkin
+Dado que estou autenticado como discente
+E estou na página de "Minhas Atividades"
+Quando clico no botão "Nova Atividade"
+E seleciono o tipo de atividade "Monitoria"
+E preencho o nome da atividade "Monitoria de Programação I"
+E informo a carga horária "40 horas"
+E seleciono a data de início "01/03/2025"
+E seleciono a data de término "30/06/2025"
+E faço upload do certificado em formato PDF
+E clico em "Enviar para validação"
+Então devo ver uma mensagem "Atividade enviada com sucesso"
+E a atividade deve aparecer na lista com status "Aguardando validação"
+```
+
+#### Cenário 3.2: Tentativa de cadastro sem anexar documento comprobatório
+
+```gherkin
+Dado que estou autenticado como discente
+E estou no formulário de nova atividade
+Quando preencho todos os campos obrigatórios
+Mas não faço upload de nenhum documento comprobatório
+E clico em "Enviar para validação"
+Então devo ver uma mensagem de erro "É obrigatório anexar o documento comprobatório"
+E a atividade não deve ser cadastrada
+```
+
+#### Cenário 3.3: Cadastro de atividade com arquivo em formato inválido
+
+```gherkin
+Dado que estou autenticado como discente
+E estou no formulário de nova atividade
+Quando preencho todos os campos obrigatórios
+E tento fazer upload de um arquivo em formato ".exe"
+Então devo ver uma mensagem de erro "Formato de arquivo não permitido. Use PDF, JPG ou PNG"
+E o arquivo não deve ser anexado
+```
+
+#### Cenário 3.4: Visualização de atividades cadastradas
+
+```gherkin
+Dado que estou autenticado como discente
+E possuo atividades cadastradas no sistema
+Quando acesso a página "Minhas Atividades"
+Então devo ver uma lista com todas as minhas atividades
+E para cada atividade devo visualizar:
+  | Nome da atividade |
+  | Tipo de atividade |
+  | Carga horária |
+  | Status (Aguardando/Deferida/Indeferida) |
+  | Data de submissão |
+```
+
+---
+
+## 4. Validação de Horas Complementares (Coordenador/Validador)
+
+### Funcionalidade: Validação de Atividades Complementares
+
+**Como** um coordenador ou validador  
+**Eu quero** analisar e validar as atividades submetidas pelos discentes  
+**Para** garantir que atendem aos critérios estabelecidos
+
+#### Cenário 4.1: Aprovação de atividade complementar
+
+```gherkin
+Dado que estou autenticado como coordenador
+E estou na página "Atividades Pendentes"
+E existe uma atividade aguardando validação
+Quando clico na atividade para visualizar os detalhes
+E verifico o documento comprobatório anexado
+E a atividade atende aos critérios estabelecidos
+E clico em "Deferir"
+E informo a quantidade de horas validadas "40"
+E adiciono uma observação "Atividade aprovada conforme regras"
+E clico em "Confirmar"
+Então a atividade deve ter o status alterado para "Deferida"
+E o discente deve receber uma notificação de aprovação
+E as horas devem ser contabilizadas no total do discente
+```
+
+#### Cenário 4.2: Rejeição de atividade complementar
+
+```gherkin
+Dado que estou autenticado como coordenador
+E estou analisando uma atividade pendente
+Quando verifico que o documento anexado está ilegível
+E clico em "Indeferir"
+E seleciono o motivo "Documento ilegível ou incompleto"
+E adiciono uma justificativa "O certificado anexado está cortado e não é possível ler as informações"
+E clico em "Confirmar"
+Então a atividade deve ter o status alterado para "Indeferida"
+E o discente deve receber uma notificação com o motivo da rejeição
+E as horas não devem ser contabilizadas
+```
+
+#### Cenário 4.3: Validação parcial de horas
+
+```gherkin
+Dado que estou autenticado como coordenador
+E estou analisando uma atividade de "Participação em evento - 20 horas"
+Quando verifico que o limite para este tipo de atividade é de 10 horas
+E clico em "Deferir parcialmente"
+E informo a quantidade de horas validadas "10"
+E adiciono uma observação "Limite de horas para este tipo de atividade atingido"
+E clico em "Confirmar"
+Então a atividade deve ter o status "Deferida parcialmente"
+E devem ser contabilizadas apenas 10 horas
+E o discente deve ser notificado sobre a validação parcial
+```
+
+---
+
+## 5. Consulta e Acompanhamento de Horas
+
+### Funcionalidade: Acompanhamento de Horas Complementares
+
+**Como** um discente  
+**Eu quero** acompanhar o total de horas validadas  
+**Para** saber quantas horas ainda preciso cumprir
+
+#### Cenário 5.1: Visualização do resumo de horas
+
+```gherkin
+Dado que estou autenticado como discente
+E possuo atividades cadastradas e validadas
+Quando acesso a página "Dashboard" ou "Resumo de Horas"
+Então devo visualizar:
+  | Total de horas obrigatórias | 200 horas |
+  | Total de horas cumpridas | 120 horas |
+  | Horas pendentes de validação | 40 horas |
+  | Horas ainda necessárias | 80 horas |
+E devo ver um gráfico ou barra de progresso indicando meu percentual de conclusão
+```
+
+#### Cenário 5.2: Filtro de atividades por status
+
+```gherkin
+Dado que estou autenticado como discente
+E estou na página "Minhas Atividades"
+Quando seleciono o filtro "Status" com valor "Deferida"
+E clico em "Filtrar"
+Então devo ver apenas as atividades com status "Deferida"
+E as demais atividades não devem ser exibidas
+```
+
+#### Cenário 5.3: Visualização de histórico detalhado
+
+```gherkin
+Dado que estou autenticado como discente
+Quando clico em uma atividade específica da lista
+Então devo ver os detalhes completos:
+  | Nome da atividade |
+  | Tipo de atividade |
+  | Carga horária solicitada |
+  | Carga horária validada |
+  | Data de submissão |
+  | Data de validação |
+  | Status |
+  | Observações do validador |
+  | Documento comprobatório anexado |
+```
+
+---
+
+## 6. Relatórios e Exportação
+
+### Funcionalidade: Geração de Relatórios
+
+**Como** um discente ou coordenador  
+**Eu quero** gerar relatórios de horas complementares  
+**Para** ter um registro formal das atividades
+
+#### Cenário 6.1: Verificar relatório individual (Discente)
+
+```gherkin
+Dado que estou autenticado como discente
+E estou na página "Minhas Atividades"
+Quando clico no botão "Gerar Relatório"
+E seleciono o formato "PDF"
+E clico em "Exportar"
+Então deve ser gerado um arquivo PDF contendo:
+  | Dados do discente |
+  | Lista de todas as atividades |
+  | Total de horas por tipo de atividade |
+  | Total geral de horas validadas |
+  | Data de geração do relatório |
+E o arquivo deve ser baixado automaticamente
+```
+
+#### Cenário 6.2: Verificar relatório consolidado (Coordenador)
+
+```gherkin
+Dado que estou autenticado como coordenador
+E estou na página "Secretaria"
+Quando seleciono o filtro "Turma" com valor "2023.1"
+E seleciono o período "01/01/2025 a 31/12/2025"
+E clico em "Gerar Relatório Consolidado"
+Então deve ser gerado um relatório em PDF contendo:
+  | Lista de todos os discentes da turma |
+  | Total de horas validadas por discente |
+  | Status de cumprimento (Completo/Incompleto) |
+  | Estatísticas gerais da turma |
+```
+
+---
+
+## 7. Notificações e Comunicação
+
+### Funcionalidade: Sistema de Notificações
+
+**Como** um usuário do sistema  
+**Eu quero** receber notificações sobre mudanças no status das atividades  
+**Para** me manter informado sobre o andamento das validações
+
+#### Cenário 7.1: Notificação de atividade deferida
+
+```gherkin
+Dado que sou um discente com uma atividade em análise
+Quando o coordenador defere minha atividade
+Então devo receber uma notificação no sistema
+E devo receber um e-mail com o assunto "Atividade Aprovada"
+E a notificação deve conter:
+  | Nome da atividade |
+  | Horas validadas |
+  | Observações do validador |
+```
+
+#### Cenário 7.2: Notificação de atividade indeferida
+
+```gherkin
+Dado que sou um discente com uma atividade em análise
+Quando o coordenador indefere minha atividade
+Então devo receber uma notificação no sistema
+E devo receber um e-mail com o assunto "Atividade Não Aprovada"
+E a notificação deve conter:
+  | Nome da atividade |
+  | Motivo da rejeição |
+  | Orientações para reenvio (se aplicável) |
+```
+
+---
+
+## 8. Gestão de Usuários (Administrador)
+
+### Funcionalidade: Gerenciamento de Usuários e Cursos
+
+**Como** um administrador do sistema  
+**Eu quero** gerenciar os usuários e suas permissões bem como cursos
+**Para** garantir o controle de acesso adequado
+
+
+#### Cenário 7.1: Cadastro de novo curso ✅
+
+```gherkin
+Dado que estou autenticado como administrador
+E estou na página inicial
+Quando clico em "Novo curso"
+E preencho as informações sobre o curso
+E clico em "Criar Curso"
+O curso deve ser criado deve aparecer na lista de cursos.
+```
+
+#### Cenário 7.2: Alteração/remoção de curso ❌
+
+```gherkin
+Dado que estou autenticado como administrador
+E estou na página inicial
+Quando clico em "Gerenciar curso"
+Desejo alterar ou remover o curso.
+```
+
+#### Cenário 7.3: Cadastro de coordenador em um curso ✅
+
+```gherkin
+Dado que estou autenticado como administrador
+E estou na página inicial
+Quando clico em "Gerenciar curso" de um determinado curso
+E clico em Adicionar Coordenador
+E digito o e-mail institucional do coordenador
+E clico em Enviar convite
+O coordenador recebe o e-mail com instruções para criação de conta.
+```
+
+#### Cenário 7.4: Alteração de coordenador em um curso ❌
+
+```gherkin
+Dado que estou autenticado como administrador
+E estou na página inicial
+Quando clico em "Gerenciar curso" de um determinado curso
+Desejo alterar ou remover o coordenador.
+```
+
+#### Cenário 7.5: Alteração de senha perfil de usuário administrador ❌
+
+```gherkin
+Dado que estou autenticado como administrador
+Desejo alterar a senha do usuário administrador.
+```
+---
+
+
+## 9. Recursos de Busca e Filtros
+
+### Funcionalidade: Busca e Filtros Avançados
+
+**Como** um coordenador/secretaria
+**Eu quero** buscar e filtrar atividades  
+**Para** facilitar o processo de validação
+
+#### Cenário 9.1: Busca por nome do discente ❌
+
+```gherkin
+Dado que estou autenticado como coordenador/secreatária
+E estou na página "Gerenciamento de Horas dos Alunos"
+Quando digito "Aluno 1" no campo de busca 
+Nenhum aluno é apresentado
+```
+---
+
+## 10. Segurança e Controle de Acesso
+
+### Funcionalidade: Controle de Acesso por Perfil
+
+**Como** sistema  
+**Eu quero** garantir que usuários só acessem funcionalidades permitidas para seu perfil  
+**Para** manter a segurança e integridade dos dados
+
+#### Cenário 10.1: Tentativa de acesso não autorizado ❌
+
+```gherkin
+Dado que estou autenticado como outro usuário que não administrador
+Quando tento acessar diretamente a URL "/curso
+Então devo receber uma mensagem de erro "Acesso não autorizado"
+E devo ser redirecionado para minha página inicial
+E o acesso não deve ser permitido
+```
+
+#### Cenário 10.2: Logout e expiração de sessão ✅
+
+```gherkin
+Dado que estou autenticado no sistema
+Quando clico no botão "Sair"
+Então devo ser desconectado do sistema
+E devo ser redirecionado para a página de login
+E não devo conseguir acessar páginas internas sem fazer login novamente
+```
+
+---
+
+## Considerações Finais
+
+Este guia de testes cobre os principais fluxos do sistema de Horas Discentes. Recomenda-se:
+
+1. **Executar os testes na ordem apresentada** para garantir que funcionalidades básicas estejam operacionais antes de testar funcionalidades avançadas
+2. **Documentar todos os bugs encontrados** com capturas de tela e passos para reprodução
+3. **Realizar testes em diferentes navegadores** (Chrome, Firefox, Edge, Safari)
+4. **Testar em dispositivos móveis** para verificar a responsividade
+5. **Validar as regras de negócio** específicas da instituição
+
+### Perfis de Teste Sugeridos
+
+- **Discente**: Usuário comum que submete atividades
+- **Coordenador**: Valida atividades e gera relatórios
+- **Administrador**: Gerencia usuários e configurações do sistema
+
+---
+
+**Versão do Documento**: 1.0  
+**Data de Criação**: 15/11/2025  
