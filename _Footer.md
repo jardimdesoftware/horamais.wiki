@@ -47,6 +47,7 @@ Nosso objetivo principal é facilitar o processo de registro das horas complemen
 8.  [Guia de Execução e Configuração](./Guia-de-Execução-e-Configuração)
 9.  [Análise de Concorrência](./Análise-de-Concorrência)
 10. [Manual do Usuário](./Manual-do-Usuário)
+11. [Guia de Testes do Usuário](/Guia-de-Testes-de-Usuario)
 
 
 ---
