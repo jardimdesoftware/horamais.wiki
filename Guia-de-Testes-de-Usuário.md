@@ -59,6 +59,20 @@ Então devo receber um e-mail com instruções para redefinir a senha
 E devo ver uma mensagem de confirmação "E-mail enviado com sucesso"
 ```
 
+#### Cenário 1.4: Criação de novo usuário ✅
+
+```gherkin
+Dado que estou na página de login do sistema
+E que tenho o código de acesso da turma
+Quando clico no link primeiro acesso
+Sou redirecionado para a tela onde coloco o código da turma
+Ao clicar no botão Continuar
+Sou direcionado a tela para cadastro do usuário
+Ao colocar todas as informações corretas
+E clicar em finalizar
+Tenho o cadastro do meu usuário realizado.
+E recebo uma mensagem com a confirmação.
+```
 ---
 
 ## 2. Cadastro de turmas e atividades (Coordenador/Validador)
@@ -150,24 +164,35 @@ Não tenho informações de edição ou deleção da atividade
 **Eu quero** cadastrar minhas atividades complementares  
 **Para** ter as horas validadas e contabilizadas
 
-#### Cenário 3.1: Cadastro de nova atividade complementar com sucesso
+#### Cenário 3.1: Cadastro de novo certificado de horas complementares ✅
 
 ```gherkin
 Dado que estou autenticado como discente
-E estou na página de "Minhas Atividades"
-Quando clico no botão "Nova Atividade"
-E seleciono o tipo de atividade "Monitoria"
-E preencho o nome da atividade "Monitoria de Programação I"
-E informo a carga horária "40 horas"
-E seleciono a data de início "01/03/2025"
-E seleciono a data de término "30/06/2025"
+E estou na página de "Principal"
+Quando clico no botão "Novo Certificado"
+E seleciono o tipo como "Horas Complementares"
+E preencho corretamente as informações
 E faço upload do certificado em formato PDF
-E clico em "Enviar para validação"
+E clico em "Enviar"
 Então devo ver uma mensagem "Atividade enviada com sucesso"
-E a atividade deve aparecer na lista com status "Aguardando validação"
+E a atividade deve aparecer na lista com status "Pendentes"
 ```
 
-#### Cenário 3.2: Tentativa de cadastro sem anexar documento comprobatório
+#### Cenário 3.1: Cadastro de novo certificado de horas de extensão ❌
+
+```gherkin
+Dado que estou autenticado como discente
+E estou na página de "Principal"
+Quando clico no botão "Novo Certificado"
+E seleciono o tipo como "Horas de Extensão"
+E preencho corretamente as informações
+E faço upload do certificado em formato PDF
+E clico em "Enviar"
+Então devo ver uma mensagem "Atividade enviada com sucesso"
+E a atividade deve aparecer na lista com status "Pendentes"
+```
+
+#### Cenário 3.2: Tentativa de cadastro sem anexar documento comprobatório ✅
 
 ```gherkin
 Dado que estou autenticado como discente
@@ -179,7 +204,7 @@ Então devo ver uma mensagem de erro "É obrigatório anexar o documento comprob
 E a atividade não deve ser cadastrada
 ```
 
-#### Cenário 3.3: Cadastro de atividade com arquivo em formato inválido
+#### Cenário 3.3: Cadastro de atividade com arquivo em formato inválido ❌  
 
 ```gherkin
 Dado que estou autenticado como discente
@@ -190,77 +215,81 @@ Então devo ver uma mensagem de erro "Formato de arquivo não permitido. Use PDF
 E o arquivo não deve ser anexado
 ```
 
-#### Cenário 3.4: Visualização de atividades cadastradas
+#### Cenário 3.4: Visualização de atividades cadastradas ✅
 
 ```gherkin
 Dado que estou autenticado como discente
 E possuo atividades cadastradas no sistema
-Quando acesso a página "Minhas Atividades"
-Então devo ver uma lista com todas as minhas atividades
+Quando acesso a página "Meus certificados"
+Então devo ver uma lista com todos os meus certificados
 E para cada atividade devo visualizar:
   | Nome da atividade |
   | Tipo de atividade |
   | Carga horária |
   | Status (Aguardando/Deferida/Indeferida) |
-  | Data de submissão |
+  | Data de submissão | 
+E consigo fazer o download o certificado.
 ```
 
 ---
 
 ## 4. Validação de Horas Complementares (Coordenador/Validador)
 
-### Funcionalidade: Validação de Atividades Complementares
+### Funcionalidade: Validação de Certificados 
 
 **Como** um coordenador ou validador  
 **Eu quero** analisar e validar as atividades submetidas pelos discentes  
 **Para** garantir que atendem aos critérios estabelecidos
 
-#### Cenário 4.1: Aprovação de atividade complementar
+#### Cenário 4.1: Visualização de certificados a serem validados ✅
 
 ```gherkin
 Dado que estou autenticado como coordenador
-E estou na página "Atividades Pendentes"
-E existe uma atividade aguardando validação
+E estou na página Inicial
+E clico em Validar Certificado
+Me é apresentada a lista de atividades enviadas a serem validadas
+```
+
+#### Cenário 4.1: Aprovação de certificado ✅
+
+```gherkin
+Dado que estou autenticado como coordenador
+E estou na página Inicial
+E clico em Validar Certificado
+Me é apresentada a lista de atividades enviadas a serem validadas
 Quando clico na atividade para visualizar os detalhes
 E verifico o documento comprobatório anexado
 E a atividade atende aos critérios estabelecidos
-E clico em "Deferir"
-E informo a quantidade de horas validadas "40"
-E adiciono uma observação "Atividade aprovada conforme regras"
-E clico em "Confirmar"
-Então a atividade deve ter o status alterado para "Deferida"
-E o discente deve receber uma notificação de aprovação
+E clico em "Aprovar"
+Então a atividade deve ter o status alterado para "Aprovada"
 E as horas devem ser contabilizadas no total do discente
 ```
 
-#### Cenário 4.2: Rejeição de atividade complementar
+#### Cenário 4.2: Rejeição de certificado ✅
 
 ```gherkin
 Dado que estou autenticado como coordenador
-E estou analisando uma atividade pendente
-Quando verifico que o documento anexado está ilegível
-E clico em "Indeferir"
-E seleciono o motivo "Documento ilegível ou incompleto"
-E adiciono uma justificativa "O certificado anexado está cortado e não é possível ler as informações"
-E clico em "Confirmar"
-Então a atividade deve ter o status alterado para "Indeferida"
-E o discente deve receber uma notificação com o motivo da rejeição
-E as horas não devem ser contabilizadas
+E estou na página Inicial
+E clico em Validar Certificado
+Me é apresentada a lista de atividades enviadas a serem validadas
+Quando clico na atividade para visualizar os detalhes
+E verifico o documento comprobatório anexado
+E a atividade atende aos critérios estabelecidos
+E clico em "Rejeitar"
+Então a atividade deve ter o status alterado para "Rejeitada"
+E as horas não devem ser contabilizadas no total do discente
 ```
 
-#### Cenário 4.3: Validação parcial de horas
+#### Cenário 4.3: Informação sobre motivo de rejeição do certificado
 
 ```gherkin
-Dado que estou autenticado como coordenador
-E estou analisando uma atividade de "Participação em evento - 20 horas"
-Quando verifico que o limite para este tipo de atividade é de 10 horas
-E clico em "Deferir parcialmente"
-E informo a quantidade de horas validadas "10"
-E adiciono uma observação "Limite de horas para este tipo de atividade atingido"
-E clico em "Confirmar"
-Então a atividade deve ter o status "Deferida parcialmente"
-E devem ser contabilizadas apenas 10 horas
-E o discente deve ser notificado sobre a validação parcial
+
+```
+
+#### Cenário 4.4: Validação parcial de horas
+
+```gherkin
+
 ```
 
 ---
@@ -273,7 +302,7 @@ E o discente deve ser notificado sobre a validação parcial
 **Eu quero** acompanhar o total de horas validadas  
 **Para** saber quantas horas ainda preciso cumprir
 
-#### Cenário 5.1: Visualização do resumo de horas
+#### Cenário 5.1: Visualização do resumo de horas ✅
 
 ```gherkin
 Dado que estou autenticado como discente
@@ -287,7 +316,7 @@ Então devo visualizar:
 E devo ver um gráfico ou barra de progresso indicando meu percentual de conclusão
 ```
 
-#### Cenário 5.2: Filtro de atividades por status
+#### Cenário 5.2: Filtro de atividades por status ✅
 
 ```gherkin
 Dado que estou autenticado como discente
@@ -298,7 +327,7 @@ Então devo ver apenas as atividades com status "Deferida"
 E as demais atividades não devem ser exibidas
 ```
 
-#### Cenário 5.3: Visualização de histórico detalhado
+#### Cenário 5.3: Visualização de histórico detalhado ✅
 
 ```gherkin
 Dado que estou autenticado como discente
