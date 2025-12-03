@@ -46,6 +46,7 @@ E insiro uma senha inválida
 E clico no botão "Entrar"
 Então devo ver uma mensagem de erro "Usuário ou senha incorretos"
 E devo permanecer na página de login
+E não devo ter acesso ao sistema
 ```
 
 #### Cenário 1.3: Recuperação de senha ✅
@@ -64,14 +65,14 @@ E devo ver uma mensagem de confirmação "E-mail enviado com sucesso"
 ```gherkin
 Dado que estou na página de login do sistema
 E que tenho o código de acesso da turma
-Quando clico no link primeiro acesso
-Sou redirecionado para a tela onde coloco o código da turma
-Ao clicar no botão Continuar
-Sou direcionado a tela para cadastro do usuário
-Ao colocar todas as informações corretas
-E clicar em finalizar
-Tenho o cadastro do meu usuário realizado.
-E recebo uma mensagem com a confirmação.
+Quando clico no link "Primeiro Acesso"
+Então sou redirecionado para a tela onde coloco o código da turma
+Quando clico no botão "Continuar"
+Então sou direcionado à tela para cadastro do usuário
+Quando preencho todas as informações corretamente
+E clico em "Finalizar"
+Então o cadastro do meu usuário deve ser realizado
+E devo receber uma mensagem com a confirmação do cadastro
 ```
 ---
 
@@ -86,23 +87,25 @@ E recebo uma mensagem com a confirmação.
 #### Cenário 2.1: Cadastro de Turma ✅
 
 ```gherkin
-Dado que estou autenticado como coordenador/secretaria
+Dado que estou autenticado como coordenador ou secretaria
 E desejo cadastrar uma nova turma para o curso
-Quando vou no menu principal clico em "Turma"
+Quando vou no menu principal e clico em "Turma"
 E na tela de Cadastro de Turma do Curso seleciono "Criar Nova Turma"
 E adiciono as informações sobre a turma
 E clico em "Criar Turma"
 Então a turma deve ser cadastrada
+E deve aparecer na lista de turmas do curso
 ```
 
-#### Cenário 2.2: Edição/Deleção de Turma com informações erradas ❌
+#### Cenário 2.2: Edição/Deleção de Turma com informações erradas ✅
 
 ```gherkin
-Dado que estou autenticado como coordenador/secretaria/Administrador
-E desejo remover uma turma para o curso cadastrada de forma errada
-Quando vou no menu principal clico em "Turma"
-E na tela de Cadastro de Turma do Curso seleciono a turma com nome errado e seleciono "Visualizar Turma"
-Não tenho informações de edição ou deleção da turma.
+Dado que estou autenticado como coordenador, secretaria ou administrador
+E desejo remover ou editar uma turma cadastrada de forma errada
+Quando vou no menu principal e clico em "Turma"
+E na tela de Cadastro de Turma do Curso seleciono a turma com nome errado
+E clico em "Visualizar Turma"
+Então não devo ter, atualmente, opções de edição ou deleção da turma
 ```
 
 #### Cenário 2.3: Cadastro de Atividades Complementares ✅
@@ -122,29 +125,30 @@ Então a atividade deve ser cadastrada
 
 ```gherkin
 Dado que estou autenticado como coordenador
-E estou desejo cadastrar uma atividade de extensão para o curso
-Quando vou no menu principal clico em "Atividade"
+E desejo cadastrar uma atividade de extensão para o curso
+Quando vou no menu principal e clico em "Atividade"
 E na tela de Cadastro de Atividade do Curso seleciono "Extensão"
-E Clico em "Adicionar Atividade"
-E adiciono as informações relacionadas a atividade
+E clico em "Adicionar Atividade"
+E adiciono as informações relacionadas à atividade
 E clico em "Salvar Atividade"
-Então a atividade deve ser cadastrada
+Então a atividade de extensão deve ser cadastrada
 ```
 
 #### Cenário 2.5: Cadastro de Atividades com informações incorretas/fomato inválido ✅
 
 ```gherkin
 Dado que estou autenticado como coordenador
-E estou desejo cadastrar uma atividade de extensão ou complementar para o curso
-Quando vou no menu principal clico em "Atividade"
-E na tela de Cadastro de Atividade do Curso seleciono "Extensão" ou Complementar
-E Clico em "Adicionar Atividade"
-E adiciono as informações relacionadas a atividade de maneira incorreta (números negativos, maiores que 500 ou faltando informações)
-O sistema deve informar o erro no campo específico
-E a atividade não ser cadastrada
+E desejo cadastrar uma atividade de extensão ou complementar para o curso
+Quando vou no menu principal e clico em "Atividade"
+E na tela de Cadastro de Atividade do Curso seleciono "Extensão" ou "Complementar"
+E clico em "Adicionar Atividade"
+E adiciono as informações relacionadas à atividade de maneira incorreta
+| Exemplo de erros: números negativos, maiores que 500, campos obrigatórios vazios |
+Então o sistema deve informar o erro no campo específico
+E a atividade não deve ser cadastrada
 ```
 
-#### Cenário 2.6: Edição/Deleção de atividades com informações erradas ❌
+#### Cenário 2.6: Edição/Deleção de atividades com informações erradas ✅
 
 ```gherkin
 Dado que estou autenticado como coordenador/secretaria/Administrador
@@ -178,7 +182,7 @@ Então devo ver uma mensagem "Atividade enviada com sucesso"
 E a atividade deve aparecer na lista com status "Pendentes"
 ```
 
-#### Cenário 3.1: Cadastro de novo certificado de horas de extensão ❌
+#### Cenário 3.2: Cadastro de novo certificado de horas de extensão ✅
 
 ```gherkin
 Dado que estou autenticado como discente
@@ -192,7 +196,7 @@ Então devo ver uma mensagem "Atividade enviada com sucesso"
 E a atividade deve aparecer na lista com status "Pendentes"
 ```
 
-#### Cenário 3.2: Tentativa de cadastro sem anexar documento comprobatório ✅
+#### Cenário 3.3: Tentativa de cadastro sem anexar documento comprobatório ✅
 
 ```gherkin
 Dado que estou autenticado como discente
@@ -204,7 +208,7 @@ Então devo ver uma mensagem de erro "É obrigatório anexar o documento comprob
 E a atividade não deve ser cadastrada
 ```
 
-#### Cenário 3.3: Cadastro de atividade com arquivo em formato inválido ❌  
+#### Cenário 3.4: Cadastro de atividade com arquivo em formato inválido ✅  
 
 ```gherkin
 Dado que estou autenticado como discente
@@ -215,7 +219,7 @@ Então devo ver uma mensagem de erro "Formato de arquivo não permitido. Use PDF
 E o arquivo não deve ser anexado
 ```
 
-#### Cenário 3.4: Visualização de atividades cadastradas ✅
+#### Cenário 3.5: Visualização de atividades cadastradas ✅
 
 ```gherkin
 Dado que estou autenticado como discente
@@ -250,7 +254,7 @@ E clico em Validar Certificado
 Me é apresentada a lista de atividades enviadas a serem validadas
 ```
 
-#### Cenário 4.1: Aprovação de certificado ✅
+#### Cenário 4.2: Aprovação de certificado ✅
 
 ```gherkin
 Dado que estou autenticado como coordenador
@@ -265,7 +269,7 @@ Então a atividade deve ter o status alterado para "Aprovada"
 E as horas devem ser contabilizadas no total do discente
 ```
 
-#### Cenário 4.2: Rejeição de certificado ✅
+#### Cenário 4.3: Rejeição de certificado ✅
 
 ```gherkin
 Dado que estou autenticado como coordenador
@@ -280,13 +284,13 @@ Então a atividade deve ter o status alterado para "Rejeitada"
 E as horas não devem ser contabilizadas no total do discente
 ```
 
-#### Cenário 4.3: Informação sobre motivo de rejeição do certificado
+#### Cenário 4.4: Informação sobre motivo de rejeição do certificado
 
 ```gherkin
 
 ```
 
-#### Cenário 4.4: Validação parcial de horas
+#### Cenário 4.5: Validação parcial de horas
 
 ```gherkin
 
@@ -404,9 +408,9 @@ Quando o coordenador defere minha atividade
 Então devo receber uma notificação no sistema
 E devo receber um e-mail com o assunto "Atividade Aprovada"
 E a notificação deve conter:
-  | Nome da atividade |
-  | Horas validadas |
-  | Observações do validador |
+| Nome da atividade |
+| Horas validadas |
+| Observações do validador |
 ```
 
 #### Cenário 7.2: Notificação de atividade indeferida
@@ -433,7 +437,7 @@ E a notificação deve conter:
 **Para** garantir o controle de acesso adequado
 
 
-#### Cenário 7.1: Cadastro de novo curso ✅
+#### Cenário 8.1: Cadastro de novo curso ✅
 
 ```gherkin
 Dado que estou autenticado como administrador
@@ -441,10 +445,11 @@ E estou na página inicial
 Quando clico em "Novo curso"
 E preencho as informações sobre o curso
 E clico em "Criar Curso"
-O curso deve ser criado deve aparecer na lista de cursos.
+O curso deve ser criado 
+E deve aparecer na lista de cursos.
 ```
 
-#### Cenário 7.2: Alteração/remoção de curso ❌
+#### Cenário 8.2: Alteração/remoção de curso ✅
 
 ```gherkin
 Dado que estou autenticado como administrador
@@ -453,7 +458,7 @@ Quando clico em "Gerenciar curso"
 Desejo alterar ou remover o curso.
 ```
 
-#### Cenário 7.3: Cadastro de coordenador em um curso ✅
+#### Cenário 8.3: Cadastro de coordenador em um curso ✅
 
 ```gherkin
 Dado que estou autenticado como administrador
@@ -465,7 +470,7 @@ E clico em Enviar convite
 O coordenador recebe o e-mail com instruções para criação de conta.
 ```
 
-#### Cenário 7.4: Alteração de coordenador em um curso ❌
+#### Cenário 8.4: Alteração de coordenador em um curso ✅
 
 ```gherkin
 Dado que estou autenticado como administrador
@@ -474,7 +479,7 @@ Quando clico em "Gerenciar curso" de um determinado curso
 Desejo alterar ou remover o coordenador.
 ```
 
-#### Cenário 7.5: Alteração de senha perfil de usuário administrador ❌
+#### Cenário 8.5: Alteração de senha perfil de usuário administrador ✅
 
 ```gherkin
 Dado que estou autenticado como administrador
@@ -491,7 +496,7 @@ Desejo alterar a senha do usuário administrador.
 **Eu quero** buscar e filtrar atividades  
 **Para** facilitar o processo de validação
 
-#### Cenário 9.1: Busca por nome do discente ❌
+#### Cenário 9.1: Busca por nome do discente ✅
 
 ```gherkin
 Dado que estou autenticado como coordenador/secreatária
@@ -509,7 +514,7 @@ Nenhum aluno é apresentado
 **Eu quero** garantir que usuários só acessem funcionalidades permitidas para seu perfil  
 **Para** manter a segurança e integridade dos dados
 
-#### Cenário 10.1: Tentativa de acesso não autorizado ❌
+#### Cenário 10.1: Tentativa de acesso não autorizado ✅
 
 ```gherkin
 Dado que estou autenticado como outro usuário que não administrador
@@ -547,7 +552,22 @@ Este guia de testes cobre os principais fluxos do sistema de Horas Discentes. Re
 - **Coordenador**: Valida atividades e gera relatórios
 - **Administrador**: Gerencia usuários e configurações do sistema
 
+#### Critérios de Aceitação Gerais
+
+Os cenários descritos neste documento devem seguir, sempre que possível, os seguintes critérios gerais:
+
+1. Todos os formulários devem validar campos obrigatórios
+2. Mensagens de erro devem ser claras, específicas e orientativas
+3. A interface deve ser responsiva em diferentes dispositivos (desktop, tablet, mobile)
+4. Documentos em PDF devem ser aceitos, armazenados e gerados corretamente
+5. Apenas formatos de arquivo permitidos (PDF, JPG, PNG) devem ser aceitos para upload
+6. E-mails (quando configurados) devem ser enviados com as informações corretas
+7. Perfis de acesso devem respeitar as permissões definidas (discente, coordenador, secretaria/administrador)
+8. Logs de erros críticos devem ser registrados para análise posterior
+
 ---
 
-**Versão do Documento**: 1.0  
-**Data de Criação**: 15/11/2025  
+**Versão do Documento**: 1.1 
+**Data de Criação**: 15/11/2025 
+**Responsável**: Equipe do Projeto Horas Discentes – IFPE Campus Belo Jardim
+*Baseado em**: Manual do Usuário e User Stories do sistema Horas Discentes/HoraMais
