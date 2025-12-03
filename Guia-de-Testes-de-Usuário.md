@@ -284,17 +284,47 @@ Então a atividade deve ter o status alterado para "Rejeitada"
 E as horas não devem ser contabilizadas no total do discente
 ```
 
-#### Cenário 4.4: Informação sobre motivo de rejeição do certificado
+#### Cenário 4.4: Validação parcial de horas
+
+**Regra de negócio implementada**  
+A validação parcial de horas é feita com base na tabela `limitehorasaluno`.
+
+Para um determinado tipo de atividade (por exemplo, **Extensão**), existe:
+
+- Um **limite de horas por período**; e  
+- Um **limite total de horas**.
+
+Exemplo de regra para Extensão:
+
+- **20 horas por período**  
+- **60 horas no total**
+
+Comportamentos:
+
+- Se o discente enviar **60 horas** referentes a **1 período**, o sistema valida **apenas 20 horas**.  
+- Se enviar **60 horas** referentes a **2 períodos**, o sistema valida **40 horas** (20 por período).  
+- Sempre respeitando também o **limite total** definido em `limitehorasaluno`.
+
+#### Esquema do Cenário: Validação de horas de extensão conforme  'limitehorasaluno'
 
 ```gherkin
+  Dado que estou autenticado como coordenador
+  E existe na tabela limitehorasaluno o limite de 20 horas por período e 60 horas totais para atividades de extensão
+  E o discente ainda não possui horas de extensão validadas
+  Quando aprovo uma atividade de extensão com carga horária solicitada de <carga_solicitada> horas
+  E a atividade foi realizada em <quantidade_periodos> período(s) letivo(s)
+  Então o sistema deve calcular automaticamente a carga horária validada
+  E a carga horária validada deve ser de <carga_validada> horas
+  E essas <carga_validada> horas devem ser registradas como horas validadas de extensão para o discente
 
 ```
+Exemplos:
 
-#### Cenário 4.5: Validação parcial de horas
-
-```gherkin
-
-```
+    | carga_solicitada | quantidade_periodos | carga_validada | Observação                                                               |
+    | 60               | 1                   | 20             | 1 período × 20h/semestre = 20h, mesmo tendo solicitado 60h               |
+    | 60               | 2                   | 40             | 2 períodos × 20h/semestre = 40h, respeitando o limite por período        |
+    | 30               | 1                   | 20             | Solicitou 30h em 1 período, mas o limite por período é 20h               |
+    | 80               | 4                   | 60             | 4 períodos × 20h = 80h, porém o limite total é 60h, então valida só 60h  |
 
 ---
 
@@ -567,7 +597,7 @@ Os cenários descritos neste documento devem seguir, sempre que possível, os se
 
 ---
 
-**Versão do Documento**: 1.1 
+**Versão do Documento**: 1.2 
 **Data de Criação**: 15/11/2025 
 **Responsável**: Equipe do Projeto Horas Discentes – IFPE Campus Belo Jardim
 *Baseado em**: Manual do Usuário e User Stories do sistema Horas Discentes/HoraMais
