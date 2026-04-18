@@ -249,7 +249,7 @@ Ao rodar o backend e o banco pela primeira vez, as seeds e as migrations vão ex
 - **E-mail:** admin@docente.ifpe.edu.br
 - **Senha:** Admin@1234
 
-> **Obs.:** Caso acesse o banco, perceberá que a senha é um hash. Não se assuste, é isso mesmo. Usamos o bcrypt, mas a senha continua sendo a mesma.
+> **Obs.:** Caso acesse o banco, perceberá que a senha é um hash.
 
 ## ☑️ Conclusão
 
