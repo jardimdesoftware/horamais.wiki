@@ -1,6 +1,6 @@
 # 🐳 Guia de Execução e Configuração com Docker e Docker Compose
 
-Este documento descreve o processo completo para configurar e executar o ambiente do projeto utilizando Docker e Docker Compose. Ele inclui a construção de containers para o frontend (Next.js), backend (.NET) e um proxy reverso (Nginx).
+Este documento descreve o processo completo para configurar e executar o ambiente do projeto utilizando Docker e Docker Compose.
 
 ## 📦 Pré-requisitos
 
@@ -16,22 +16,13 @@ Antes de iniciar, verifique se os seguintes requisitos estão instalados em sua 
 horas-discentes/
 ├── .env                          
 ├── docker-compose.yml
+├── docker-compose.dev.yml
 ├── Back/
 │   ├── Back.csproj
 │   └── Dockerfile
-├── front/
-│   ├── package.json
-│   └── Dockerfile
-├── db/
-│   └── Dockerfile
-└── nginx/
-    ├── nginx.conf                 # Configuração global do Nginx
-    └── certbot/                   # Pasta para configurações e dados do Certbot
-        ├── default-ssl.conf       # Configuração Nginx para HTTPS e proxy
-        ├── ssl-dhparams.pem       # Parâmetros DH (gerado via OpenSSL)
-        ├── options-ssl-nginx.conf # Opções SSL do Let's Encrypt (vazio inicialmente)
-        ├── certbot-data/          # Volume para armazenamento de certificados
-        └── www/                   # Volume para desafios de domínio do Certbot
+└── front/
+    ├── package.json
+    └── Dockerfile
 ```
 
 ---
@@ -153,6 +144,7 @@ Antes de executar qualquer compose, crie um arquivo `.env` baseado no `.env.exam
 | `EMAIL__Senha` | Senha do e-mail remetente |
 | `EMAIL__Smtp` | Servidor SMTP (ex: `smtp.gmail.com`) |
 | `EMAIL__Porta` | Porta SMTP (ex: `587`) |
+| `COORDENADOR_CONVITE_LINK` | URL do convite para criação de conta de coordenador |
 | `MINIO_ROOT_USER` | Usuário do MinIO |
 | `MINIO_ROOT_PASSWORD` | Senha do MinIO (mínimo 8 caracteres) |
 | `NEXT_PUBLIC_API_URL` | URL da API usada pelo frontend |
@@ -192,26 +184,7 @@ Serviços disponíveis:
 
 ---
 
-### 💻 Local — Stack completa em Docker (sem Nginx)
-
-Use para testar o ambiente completo containerizado localmente, sem precisar de SSL ou Nginx.
-
-```bash
-docker compose -f docker-compose.local.yml --env-file .env up --build
-```
-
-Serviços disponíveis:
-
-| Serviço | URL |
-|---------|-----|
-| Frontend | http://localhost:3000 |
-| Backend | http://localhost:5000 |
-| MinIO Console | http://localhost:9001 |
-| PostgreSQL | `localhost:5432` |
-
----
-
-### 🌐 Produção — Imagens do GHCR com Nginx e Certbot
+### 🌐 Produção — Imagens do GHCR
 
 Use em servidor com domínio configurado. As imagens são puxadas do GitHub Container Registry (GHCR) — não há build local.
 
