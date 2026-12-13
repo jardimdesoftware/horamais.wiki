@@ -1,164 +1,54 @@
+# Manual do usuário
 
-# 📘 Manual de Uso – Sistema HoraMais
+Revisado em 13/12/2026. Acesse [horamais.me](https://horamais.me) e entre com
+a conta Google institucional. O acesso atual não exige criar senha local.
+Conclua pessoalmente a seleção de conta e a autenticação no Google.
 
-> Sistema desenvolvido para o Instituto Federal de Pernambuco (IFPE) – Campus Belo Jardim  
-> **HoraMais – Controle eficiente das horas discentes.**
+## Aluno
 
-## 📋 Sumário
+No primeiro acesso, complete nome, matrícula e código ativo da turma fornecido
+pela coordenação. Confira o vínculo acadêmico antes de finalizar.
 
-1. [Primeiros Acessos](#1-primeiros-acessos)  
-    - [Login](#login)  
-    - [Primeiro Acesso - Aluno](#primeiro-acesso---aluno)
-    - <img width="1910" height="871" alt="image" src="https://github.com/user-attachments/assets/5c6c0853-8ce7-4597-839b-29cc2740f241" />
-    - [Primeiro Acesso - Coordenador](#primeiro-acesso---coordenador)  
-2. [Para Alunos](#2-para-alunos)  
-    - [Tela Inicial](#tela-inicial)  
-    - <img width="1884" height="877" alt="image" src="https://github.com/user-attachments/assets/7d06b341-e573-4d67-9e0c-ed9b9525ce5f" />
-    - [Enviar Certificado](#enviar-certificado)  
-    - <img width="1901" height="944" alt="image" src="https://github.com/user-attachments/assets/2d06aa8e-8fc9-44cd-88ba-cd6c30992864" />
-    - [Meus Certificados](#meus-certificados)  
-    - <img width="1817" height="619" alt="image" src="https://github.com/user-attachments/assets/624b0349-0010-4728-a17d-f8bd58b0be29" />
+No painel, acompanhe horas complementares e de extensão. Em Novo certificado,
+preencha atividade, instituição, local, categoria, período, horas, datas e demais
+campos; anexe o comprovante aceito pelo formulário. Consulte Meus certificados.
 
-3. [Para Coordenadores](#3-para-coordenadores)  
-    - [Acessar Curso](#acessar-curso)  
-    - [Criar Novo Curso](#criar-novo-curso)  
-    - [Criar Nova Turma](#criar-nova-turma)  
-    - [Gerenciar Alunos](#gerenciar-alunos)  
-    - [Gerenciar Horas](#gerenciar-horas)  
-    - [Validar Certificados](#validar-certificados)  
-4. [Para Secretária (Administrador)](#4-para-secretária-administrador)  
-5. [Suporte](#5-suporte)  
+- Pendente: aguardando análise; confira os controles disponíveis para editar.
+- Aprovado: a carga validada entra no cálculo, sujeita aos limites aplicáveis.
+- Reprovado: abra os detalhes e confira a justificativa da coordenação.
 
----
+Os detalhes permitem consultar informações e baixar o anexo. O resumo de horas
+pode ser exportado no painel. Enviar não implica aprovação automática. Prazos
+acadêmicos são definidos pelo curso.
 
-## 1. Primeiros Acessos
+## Coordenador
 
-### 1.1. Login
+O ADMIN atribui a coordenação ao e-mail institucional, com curso, nome, portaria
+e DOU. Entre com Google nesse endereço. No curso atribuído, gerencie turmas e
+códigos, alunos e progresso. Abra os certificados e anexos para analisar;
+aprove com a carga adequada ou reprove com justificativa. Confira o resultado
+após a ação. A criação de cursos pertence ao ADMIN.
 
-- Acesse a página inicial de login.
-- Insira seu email institucional e senha.
-- Clique em **Entrar**.
+## Administrador
 
-### 1.2. Primeiro Acesso - Aluno
+Gerencie cursos, campi e Pessoas e acesso. Crie/atribua coordenação; promova
+contas ativas e verificadas a ADMIN; rebaixe ou suspenda acessos. Mudanças de
+cargo/status revogam sessões. O último ADMIN ativo e verificado é protegido.
+Para transferir administração, promova e confirme o acesso definitivo antes
+de rebaixar a conta anterior. A promoção não cria vínculo acadêmico fictício.
 
-1. Clique em **Primeiro Acesso?**  
-2. Insira o código da turma fornecido pelo coordenador ou secretaria.  
-3. Preencha o formulário com seus dados:
-   - Nome completo  
-   - Email institucional  
-   - Matrícula  
-   - Senha segura (mínimo de 8 caracteres, incluindo maiúscula, minúscula, número e caractere especial)  
-4. Clique em **Finalizar**.
+## Usuário sem vínculo acadêmico
 
-### 1.3. Primeiro Acesso - Coordenador
+USUARIO acessa Minha conta, sem funções de administração ou coordenação.
+Procure o administrador para atribuição de vínculo funcional. O perfil de
+aluno depende de um cadastro acadêmico válido.
 
-1. Clique em **Criar Conta de Coordenador**.  
-2. Preencha os seguintes campos:
-   - Nome completo  
-   - Número da Portaria  
-   - Referência do DOU  
-   - Email institucional  
-   - Senha  
-3. Confirme a senha e clique em **Criar Conta**.
+## Problemas de acesso
 
----
+Confira a conta institucional selecionada e entre novamente após alterações
+de permissão. Conta suspensa ou sem o cargo exigido não abre telas protegidas.
+Não compartilhe credenciais. As imagens antigas da primeira unidade mostravam
+senha local e foram retiradas deste manual por não representarem o acesso atual.
 
-## 2. Para Alunos
-
-### 2.1. Tela Inicial
-
-- Visualização do progresso nas atividades complementares e de extensão.  
-- Lista de certificados recentes com seus status:  
-  - Aprovado  
-  - Pendente  
-  - Rejeitado
-
-### 2.2. Enviar Certificado
-
-1. Clique em **Novo Certificado**.  
-2. Preencha os campos:
-   - Título da Atividade  
-   - Instituição e Local  
-   - Categoria  
-   - Período Letivo  
-   - Carga Horária e Total de Períodos  
-   - Datas de Início e Fim  
-   - Especificação da Atividade  
-3. Anexe o comprovante (formatos aceitos: PDF, JPG, PNG).  
-4. Clique em **Enviar**.
-
-### 2.3. Meus Certificados
-
-- Acompanhe o status de todos os certificados enviados.  
-- Utilize filtros por status (pendente, aprovado, rejeitado) e por categoria.
-
----
-
-## 3. Para Coordenadores
-
-### 3.1. Acessar Curso
-
-- Após login, selecione um curso para gerenciar.
-
-### 3.2. Criar Novo Curso
-
-1. Clique em **Novo Curso**.  
-2. Informe:
-   - Nome do curso  
-   - Total de horas complementares  
-   - Se possui horas de extensão e a quantidade  
-3. Clique em **Criar Curso**.
-
-### 3.3. Criar Nova Turma
-
-1. Dentro do curso, clique em **Criar Nova Turma**.  
-2. Informe:
-   - Período (formato: 2025.1)  
-   - Se possui carga horária de extensão  
-   - Turno (manhã, tarde ou noite)  
-3. Clique em **Criar Turma**.  
-4. O sistema irá gerar um código da turma, que deve ser enviado aos alunos.
-
-### 3.4. Gerenciar Alunos
-
-- Visualize os alunos matriculados por turma.  
-- Consulte o progresso individual de horas complementares e de extensão.  
-- Altere o status de um aluno (Ativo/Inativo).
-
-### 3.5. Gerenciar Horas
-
-- Utilize filtros por nome e matrícula.  
-- Verifique os status "Carga Horária Finalizada" ou "Já Concluídos".  
-- Clique em **Baixar Informações** para exportar os dados.
-
-### 3.6. Validar Certificados
-
-- Acesse o menu **Validação de Certificados**.  
-- Use filtros por aluno, categoria ou status.  
-- Visualize os certificados enviados em PDF.  
-- Clique em **Aprovar** ou **Rejeitar** a submissão.
-
----
-
-## 4. Para Secretária (Administrador)
-
-- Possui acesso aos mesmos módulos do coordenador:  
-  - Cursos  
-  - Turmas  
-  - Validação de Certificados  
-- Pode cadastrar coordenadores, criar turmas e cursos para diversas áreas.  
-- Tem acesso ao painel com três módulos principais:
-  - Turma  
-  - Validação de Certificados  
-  - Secretaria (gestão de contas e suporte)
-
----
-
-## 5. Suporte
-
-Para problemas com login, códigos ou cadastro, entre em contato com a Secretaria Institucional:
-
-- **Email**: coordenacao.engsoft@ifpe.edu.br  
-- **Telefone**: (XX) XXXX-XXXX  
-
-
+A validação final de envio, download e notificações com aluno real em produção
+continua na [issue #480](https://github.com/jardimdesoftware/horamais/issues/480).
