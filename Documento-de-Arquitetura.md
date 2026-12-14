@@ -1,6 +1,6 @@
 # Arquitetura do HoraMais
 
-Revisão: 13/12/2026. Backend .NET 8 em camadas e frontend Next.js com App Router,
+Revisão: 14/12/2026. Backend .NET 8 em camadas e frontend Next.js com App Router,
 React e TypeScript. Os controllers expõem uma API REST; não renderizam views MVC.
 
 ```mermaid
@@ -42,5 +42,9 @@ Imagens AMD64/ARM64 passam pelos scanners e são implantadas por digest, com
 healthcheck e rollback. Veja o
 [deploy automático](https://github.com/jardimdesoftware/horamais/blob/main/docs/deploy-automatico.md).
 
-OpenTelemetry/OpenObserve e Portainer estão em implementação na #556.
-Código local não comprova instalação em produção; consulte as evidências.
+OpenTelemetry exporta métricas HTTP, traces e logs operacionais sanitizados ao
+OpenObserve. A ingestão dos três sinais foi confirmada na VM. OpenObserve e
+Portainer escutam somente no loopback, com acesso por túnel SSH; não são rotas
+públicas da aplicação. Consulte o
+[guia de observabilidade](https://github.com/jardimdesoftware/horamais/blob/main/docs/observabilidade.md)
+e as [evidências U2](https://github.com/jardimdesoftware/horamais/blob/main/docs/unidade2.md).
